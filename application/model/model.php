@@ -177,6 +177,657 @@ class Model
         return $json;
     }
 
+        /** ---------------- VSW Household survey REPORTS -------------------- **/
+    public function VswTrackedEntities()
+    {
+        $programId = 'DC4M6XYmWji';
+        $url = "/trackedEntityInstances.json?program=$programId&ouMode=ALL&paging=false&fields=trackedEntityInstance,orgUnit,lastUpdated,attributes[attribute,value]";
+
+        $response = $this->request($url);
+
+        if (!$response || !isset($response['trackedEntityInstances'])) {
+            return ['entities' => []];
+        }
+
+        $mapping = [
+            "kb9LatmEa7D" => 'visit_date',
+            "c4083tq9zIH" => 'mrn',
+            "y1KVKmPJKTG" => 'patient_type',
+            "QeUeDZ36sY5" => 'first_name',
+            "UjRtCbqUXdN" => 'last_name',
+            "TBo0jpWxQ6O" => 'gps_location',
+            "EoUmalqn23a" => 'sibling_under5',
+            "NW7FcZyoY6O" => 'mother_attending_anc',
+            "tcrQ03bxZmg" => 'enter_mrn_of_anc_clients',
+            "yB52NBkRfJO" => 'enter_name_of_anc_clients',
+            "P3wne8ocega" => 'enter_mrn_of_u5_clients',
+            "YEOJbobygJD" => 'enter_name_of_u5_clients',
+            "otXYm5zcmQO" => 'comment',
+        ];
+
+
+        $entities = [];
+
+        foreach ($response['trackedEntityInstances'] as $tei) {
+            $entityData = [
+                'tei_id'        => $tei['trackedEntityInstance'],
+                'org_unit_name' => $this->getOrgUnitDetails($tei['orgUnit'])['name'] ?? '',
+                'last_updated'  => $tei['lastUpdated'] ?? '',
+            ];
+
+            // Initialize mapped values
+            foreach ($mapping as $attr => $label) {
+                $entityData[$label] = '';
+            }
+
+            // Fill in attributes
+            if (isset($tei['attributes'])) {
+                foreach ($tei['attributes'] as $attribute) {
+                    $key = $attribute['attribute'];
+                    if (isset($mapping[$key])) {
+                        $entityData[$mapping[$key]] = $attribute['value'] ?? '';
+                    }
+                }
+            }
+
+            $entities[] = $entityData;
+        }
+
+        return ['entities' => $entities];
+    }
+    /** ---------------- MMS ADHERANCE FORM REPORTS -------------------- **/
+    // public function MmsTrackedEntities($page = 1, $pageSize = 50)
+    // {
+    //     $programId = 'jda00Y7FwvS';
+    //     $params = http_build_query([
+    //         'program' => $programId,
+    //         'orgUnit' => 'DKxjtDdRtCj',       
+    //         'ouMode' => 'DESCENDANTS',
+    //         'pageSize' => $pageSize,
+    //         'page' => $page,
+    //         'paging' => 'true'
+    //     ]);
+
+    //     $endpoint = "/events.json?$params";
+    //     $response = $this->request($endpoint);
+
+    //     if (!isset($response['trackedEntityInstances'])) {
+    //         error_log("No trackedEntityInstances found in response.");
+    //         return [];
+    //     }
+
+    //     $visitMap = [
+    //         'visit_1' => [
+    //             'date' => 'aJKxyI63Fnp',
+    //             'pregnancy_weeks' => 'AVqk6puK3YF',
+    //             'hb_value' => 'nb1wKwaXvGD',
+    //             'pcv_value' => 'fUcQQD0bbgC',
+    //             'anemia_status' => 'ojI8QWMdbBY',
+    //             'referred_out' => 'du5wSUGt2SO',
+    //             'mms_verification' => 'A1AifbZ8hGn',
+    //             'ifa_verification' => 'b9nswhw6cfk',
+    //             'mms_distributed' => 'iSdB7uPZIXX',
+    //             'mms_quantity' => 'bAl9CXiCPUi',
+    //             'ifa_distributed' => 'GnyAfPh6YMR',
+    //             'ifa_quantity' => 'IOPldbDM7Zc',
+    //             'iron_distributed' => 'ZPbqeSM3zn6',
+    //             'iron_quantity' => 'IX2KHMC2SPM',
+    //             'folic_distributed' => 'DVG3CHIPICL',
+    //             'folic_quantity' => 'Go5lIE8xh6A',
+    //         ],
+    //         'visit_2' => [
+    //             'date' => 'saavX9Uq02Z',
+    //             'pregnancy_weeks' => 'vJtMhz7jAvZ',
+    //             'hb_value' => 'OB5RuQW56GV',
+    //             'pcv_value' => 'xU3g5MUQfw7',
+    //             'anemia_status' => 'ZhKslKMlc0a',
+    //             'referred_out' => 'RSnkYXVbYjB',
+    //             'mms_verification' => 'e5pN6bPUd8y',
+    //             'ifa_verification' => 'fWqEytlNAVD',
+    //             'mms_consumed' => 'mGWkrn3mtMP',
+    //             'mms_quantity' => 'B36zeRwANTk',
+    //             'ifa_consumed' => 'GtPqGLPhOH4',
+    //             'ifa_quantity' => 'n9rWo7ZeCDE',
+    //             'iron_consumed' => 'XHMDlMBLoMs',
+    //             'iron_quantity' => 'TYFdehZNbMY',
+    //             'folic_consumed' => 'o89PjuOwSsC',
+    //             'folic_quantity' => 'oejw2KHcPZX',
+    //             'mms_distributed' => 'kUerAbqUPyb',
+    //             'mms_dist_quantity' => 'XgnbzghXe5p',
+    //             'ifa_distributed' => 'UoWnujv84vl',
+    //             'ifa_dist_quantity' => 'n5GgbhXDQlV',
+    //             'iron_distributed' => 'nqnuc3K8wXQ',
+    //             'iron_dist_quantity' => 'AVDyD1um05l',
+    //             'folic_distributed' => 'vM6dYoAvUAG',
+    //             'folic_dist_quantity' => 'py4cfz5laZm',
+    //         ],
+    //         'visit_3' => [
+    //             'date' => 'lmtJ9lYoUEf',
+    //             'pregnancy_weeks' => 'BpuIHGrsYHy',
+    //             'hb_value' => 'GPHGtrCNlzn',
+    //             'pcv_value' => 'QHubLgIFsd4',
+    //             'anemia_status' => 'yALb68EgM3I',
+    //             'referred_out' => 'X7mzeKB2Fel',
+    //             'mms_verification' => 'z5WmR6BNWP5',
+    //             'ifa_verification' => 'daZW6KlLAGb',
+    //             'mms_consumed' => 'SDG6DDmkPe7',
+    //             'mms_quantity' => 'C8MMPxf74jr',
+    //             'ifa_consumed' => 'dIO7GfQNrey',
+    //             'ifa_quantity' => 'ZvUKi5Xogb5',
+    //             'iron_consumed' => 'j6RVHsKWx0w',
+    //             'iron_quantity' => 'nXRAQmFSIlL',
+    //             'folic_consumed' => 'imiAhU7ikvz',
+    //             'folic_quantity' => 'ZzTBpDFX2kC',
+    //             'mms_distributed' => 'fTy8J8tM4Lu',
+    //             'mms_dist_quantity' => 'hWOTgeDZdou',
+    //             'ifa_distributed' => 'SG796XTYBXU',
+    //             'ifa_dist_quantity' => 'NwLktykRdv4',
+    //             'iron_distributed' => 'LyLPRT059ul',
+    //             'iron_dist_quantity' => 'VsKqqqPfyB0',
+    //             'folic_distributed' => 'ehWkCE1QlRg',
+    //             'folic_dist_quantity' => 'c1hmRTOweul',
+    //         ],
+    //                 'visit_4' => [
+    //             'date' => 'B0KZtE8Ls21',
+    //             'pregnancy_weeks' => 'akFrrdZHuTz',
+    //             'hb_value' => 'lTgiJrKMlfX',
+    //             'hb_value_val' => 'DbYj0NGNOZD',
+    //             'pcv_value' => 'nyLk5T16DTW',
+    //             'pcv_value_val' => 'bV2mE0JKCn7',
+    //             'anemia_status' => 'z4mPLpv2PfV',
+    //             'referred_out' => 'kAOPlOymuBp',
+    //             'mms_consumed' => 'WfFFCHqL1TU',
+    //             'mms_quantity' => 'Nu3ogKg1AEh',
+    //             'ifa_consumed' => 'QzLnGAJQ7Kj',
+    //             'ifa_quantity' => 'pcjMJGsr1cd',
+    //             'iron_consumed' => 'j00LkKvoPdX',
+    //             'iron_quantity' => 'uOommATfB1k',
+    //             'folic_consumed' => 'Tw7PFAVIToq',
+    //             'folic_quantity' => 'WbFGlZDiKCD',
+    //             'mms_verification' => 's0A3P0zguJ3',
+    //             'ifa_verification' => 'BdjPg1sjpCz',
+    //             'mms_distributed' => 'rrldhudrzep',
+    //             'mms_dist_quantity' => 'Af5CmtxaT7g',
+    //             'ifa_distributed' => 'D1tUdodXzVs',
+    //             'ifa_dist_quantity' => 'VcdXdjmZeGr',
+    //             'iron_distributed' => 'vlKai2IDrwh',
+    //             'iron_dist_quantity' => 'Le5bVhLiTqs',
+    //             'folic_distributed' => 'U4WyWbJJsfP',
+    //             'folic_dist_quantity' => 'QuA3n3z74pU',
+    //         ],
+    //         'visit_5' => [
+    //             'date' => 'NOAnvV7eRYP',
+    //             'pregnancy_weeks' => 'FoF57x1dvDL',
+    //             'hb_value' => 'k4Zv5mbXaBz',
+    //             'hb_value_val' => 'eSyVMYDYknE',
+    //             'pcv_value' => 'rD7BWkuyiAd',
+    //             'pcv_value_val' => 'Elt2gk0LPEZ',
+    //             'anemia_status' => 'f5fHcfVsqnw',
+    //             'referred_out' => 'TrNXyKyhMGN',
+    //             'mms_consumed' => 'zhDH34ByFDE',
+    //             'mms_quantity' => 'h3WJwhIQM6F',
+    //             'ifa_consumed' => 'kehfgUfaPH4',
+    //             'ifa_quantity' => 'PLAMa2suMGt',
+    //             'iron_consumed' => 'zEANbKb0m8Z',
+    //             'iron_quantity' => 'kyAEYOXR82r',
+    //             'folic_consumed' => 'Mat8mukToes',
+    //             'folic_quantity' => 'yADmBNwfqZr',
+    //             'mms_verification' => 'SLekjjCIGz4',
+    //             'ifa_verification' => 'xNVjh3Nzxyl',
+    //             'mms_distributed' => 'rPTQaHNCXON',
+    //             'mms_dist_quantity' => 'BU8ipOnhz7w',
+    //             'ifa_distributed' => 'uhBndLLB23Z',
+    //             'ifa_dist_quantity' => 'S2iB8lclzO5',
+    //             'iron_distributed' => 'zpjMw8BDlTA',
+    //             'iron_dist_quantity' => 'YYCFKFdfUiP',
+    //             'folic_distributed' => 'rMd87POWoKo',
+    //             'folic_dist_quantity' => 'DpJjV6GyVBO',
+    //         ],
+    //         'visit_6' => [
+    //             'date' => 'RTp5CeWuMYY',
+    //             'pregnancy_weeks' => 'dQwcBU9Dqwx',
+    //             'hb_value' => 'PEvK2pacOhn',
+    //             'hb_value_val' => 'ug00PQxNUec',
+    //             'pcv_value' => 'wbwasPu205R',
+    //             'pcv_value_val' => 'Dpo6n8Qh60b',
+    //             'anemia_status' => 'dhRqTKhRWvr',
+    //             'referred_out' => 'Xf8elyJMLeU',
+    //             'mms_consumed' => 'p0ZNBjvDD1O',
+    //             'mms_quantity' => 'bJsc0PVkTfi',
+    //             'ifa_consumed' => 'aC5va9fWS2O',
+    //             'ifa_quantity' => 'p1XWMZHC9dU',
+    //             'iron_consumed' => 'rt4MgP3f0PM',
+    //             'iron_quantity' => 'ncgX2xSNcuT',
+    //             'folic_consumed' => 'FbRZwJa6bMi',
+    //             'folic_quantity' => 'rjr0pikkq3W',
+    //             'mms_verification' => 'WIK8FcRzlYT',
+    //             'ifa_verification' => 'YZnNLYhUmf3',
+    //             'mms_distributed' => 'v9xR8ui8FeF',
+    //             'mms_dist_quantity' => 'ARv6ywIhflA',
+    //             'ifa_distributed' => 'nd8M0kAAk50',
+    //             'ifa_dist_quantity' => 'PBgM6yVXYb7',
+    //             'iron_distributed' => 'mThLHatli0t',
+    //             'iron_dist_quantity' => 'F8rG45GcmHc',
+    //             'folic_distributed' => 'cobFBhVDmlX',
+    //             'folic_dist_quantity' => 'QrEod7zEsAO',
+    //         ],
+    //                 'visit_7' => [
+    //             'date' => 'nWvaik5L4rj',
+    //             'pregnancy_weeks' => 'P9hnhlhMQp0',
+    //             'hb_value' => 'V1e40jrKrVD',
+    //             'hb_value_val' => 'imWWdPmHWNO',
+    //             'pcv_value' => 'm7bH8i7rnFe',
+    //             'pcv_value_val' => 'DI9tfQl2jat',
+    //             'anemia_status' => 'O7JXoJijbTs',
+    //             'referred_out' => 'XXB5rYRokz1',
+    //             'mms_consumed' => 'UHpfIyD4bSl',
+    //             'mms_quantity' => 'FQlDz2GJDsl',
+    //             'ifa_consumed' => 'wEuPA05Gb4X',
+    //             'ifa_quantity' => 'ckHBvZ7JEgo',
+    //             'iron_consumed' => 'vTKqfaQKhZ9',
+    //             'iron_quantity' => 'PRZyM733nQt',
+    //             'folic_consumed' => 'hPv6uVZ1Oho',
+    //             'folic_quantity' => 'ms5uHG8RvyK',
+    //             'mms_verification' => 'AYNrU6OrNsA',
+    //             'ifa_verification' => 'vGG1HidU8lv',
+    //             'mms_distributed' => 'mVm0DujXVe8',
+    //             'mms_dist_quantity' => 'LdDv684iXuS',
+    //             'ifa_distributed' => 'wDIUTqg6dhU',
+    //             'ifa_dist_quantity' => 'ZxKxKAGezrs',
+    //             'iron_distributed' => 'MaTwyK8OuVJ',
+    //             'iron_dist_quantity' => 'lS3B5O6h4DN',
+    //             'folic_distributed' => 'FDxsUsqZ91F',
+    //             'folic_dist_quantity' => 'XBnBSo9RaFO',
+    //         ],
+    //         'visit_8' => [
+    //             'date' => 'aJKxyI63Fnp',
+    //             'pregnancy_weeks' => 'bSJIz0coZSv',
+    //             'hb_value' => 'UQisB654QHM',
+    //             'hb_value_val' => 'wRHZdSN89AM',
+    //             'pcv_value' => 'W1EXTD7xVz5',
+    //             'pcv_value_val' => 'iGLT9Jqwt94',
+    //             'anemia_status' => 'DEq9wACM0HG',
+    //             'referred_out' => 'rs1U1LWyUhC',
+    //             'mms_consumed' => 'Sp8kJwvdh3s',
+    //             'mms_quantity' => 'usOub0MrUTK',
+    //             'ifa_consumed' => 'bozG501wB4t',
+    //             'ifa_quantity' => 'Noi3v9uVkdy',
+    //             'iron_consumed' => 'YfMqY6RvlYL',
+    //             'iron_quantity' => 'HQOfGxQb6Yq',
+    //             'folic_consumed' => 'PwPP2iGZ55Z',
+    //             'folic_quantity' => 'KglQjy9PfMw',
+    //             'mms_verification' => 'NvoBZSZ0By9',
+    //             'ifa_verification' => 'IP3iZNropA0',
+    //             'mms_distributed' => 'J9xdagfFVlz',
+    //             'mms_dist_quantity' => 'Bn3mpUFzenJ',
+    //             'ifa_distributed' => 'yooYpR1C9YZ',
+    //             'ifa_dist_quantity' => 'RCGDLkqykJG',
+    //             'iron_distributed' => 'Vkk3BDSJRR2',
+    //             'iron_dist_quantity' => 'dWqJOvNgUp8',
+    //             'folic_distributed' => 'V0JbW2gjJEg',
+    //             'folic_dist_quantity' => 'b8vLGOdDpwQ',
+    //         ],
+
+
+    //     ];
+
+    //     $data = [];
+
+    //     foreach ($response['trackedEntityInstances'] as $tei) {
+    //         $orgPath = $this->resolveOrgUnitPath($tei['orgUnit']);
+
+    //         // Map all attributes
+    //         $attr = [];
+    //         foreach ($tei['attributes'] as $a) {
+    //             $attr[$a['attribute']] = $a['value'];
+    //         }
+
+    //         // General Info
+    //         $record = [
+    //             'national' => $orgPath['national'],
+    //             'state' => $orgPath['district'],
+    //             'lga' => $orgPath['chiefdom'],
+    //             'ward' => $orgPath['facility'],
+    //             'facility' => $orgPath['facility'],
+    //             'mms_registration_number' => $attr['twosgVQS0K6'] ?? null,
+    //             'anemia_cohort' => $attr['Vt8s4it9uEJ'] ?? null,
+    //             'client_name' => $attr['DE2VYdK5ffQ'] ?? null,
+    //             'card_number' => $attr['b0iyCEP0tUJ'] ?? null,
+    //             'phone_number' => $attr['j8T5OTW3kFO'] ?? null,
+    //             'age' => $attr['GjlJHLzLrcm'] ?? null,
+    //             'anc_attendance' => $attr['V9SaodVp23X'] ?? null,
+    //             'anc_visits_to_date' => $attr['q85UZEzhqAS'] ?? null,
+    //             'enrollment_date' => $tei['enrollments'][0]['enrollmentDate'] ?? null,
+    //             'created' => $tei['created'],
+    //             'last_updated' => $tei['lastUpdated'],
+    //         ];
+
+    //         // Add visit data
+    //         foreach ($visitMap as $visitKey => $fields) {
+    //             $visitData = [];
+    //             foreach ($fields as $label => $deId) {
+    //                 $visitData[$label] = $attr[$deId] ?? null;
+    //             }
+    //             $record[$visitKey] = $visitData;
+    //         }
+
+    //         $data[] = $record;
+    //     }
+
+    //     return $data;
+    // }
+
+//     public function MmsTrackedEntities($page = 1, $pageSize = 50)
+// {
+//     $programId = 'jda00Y7FwvS';
+//     $orgUnitId = 'DKxjtDdRtCj'; 
+
+//     $params = http_build_query([
+//         'program'   => $programId,
+//         'orgUnit'   => $orgUnitId,
+//         'ouMode'    => 'DESCENDANTS',
+//         'pageSize'  => $pageSize,
+//         'page'      => $page,
+//         'paging'    => 'true',
+//         'fields'    => 'event,eventDate,orgUnit,dataValues[dataElement,value],created,lastUpdated',
+//     ]);
+
+//     $endpoint = "/events.json?$params";
+//     $response = $this->request($endpoint);
+
+//     if (empty($response['events'])) {
+//         error_log("No events returned for visits.");
+//         return [];
+//     }
+
+//         $visitMap = [
+//             'visit_1' => [
+//                 'date' => 'aJKxyI63Fnp',
+//                 'pregnancy_weeks' => 'AVqk6puK3YF',
+//                 'hb_value' => 'nb1wKwaXvGD',
+//                 'pcv_value' => 'fUcQQD0bbgC',
+//                 'anemia_status' => 'ojI8QWMdbBY',
+//                 'referred_out' => 'du5wSUGt2SO',
+//                 'mms_verification' => 'A1AifbZ8hGn',
+//                 'ifa_verification' => 'b9nswhw6cfk',
+//                 'mms_distributed' => 'iSdB7uPZIXX',
+//                 'mms_quantity' => 'bAl9CXiCPUi',
+//                 'ifa_distributed' => 'GnyAfPh6YMR',
+//                 'ifa_quantity' => 'IOPldbDM7Zc',
+//                 'iron_distributed' => 'ZPbqeSM3zn6',
+//                 'iron_quantity' => 'IX2KHMC2SPM',
+//                 'folic_distributed' => 'DVG3CHIPICL',
+//                 'folic_quantity' => 'Go5lIE8xh6A',
+//             ],
+//             'visit_2' => [
+//                 'date' => 'saavX9Uq02Z',
+//                 'pregnancy_weeks' => 'vJtMhz7jAvZ',
+//                 'hb_value' => 'OB5RuQW56GV',
+//                 'pcv_value' => 'xU3g5MUQfw7',
+//                 'anemia_status' => 'ZhKslKMlc0a',
+//                 'referred_out' => 'RSnkYXVbYjB',
+//                 'mms_verification' => 'e5pN6bPUd8y',
+//                 'ifa_verification' => 'fWqEytlNAVD',
+//                 'mms_consumed' => 'mGWkrn3mtMP',
+//                 'mms_quantity' => 'B36zeRwANTk',
+//                 'ifa_consumed' => 'GtPqGLPhOH4',
+//                 'ifa_quantity' => 'n9rWo7ZeCDE',
+//                 'iron_consumed' => 'XHMDlMBLoMs',
+//                 'iron_quantity' => 'TYFdehZNbMY',
+//                 'folic_consumed' => 'o89PjuOwSsC',
+//                 'folic_quantity' => 'oejw2KHcPZX',
+//                 'mms_distributed' => 'kUerAbqUPyb',
+//                 'mms_dist_quantity' => 'XgnbzghXe5p',
+//                 'ifa_distributed' => 'UoWnujv84vl',
+//                 'ifa_dist_quantity' => 'n5GgbhXDQlV',
+//                 'iron_distributed' => 'nqnuc3K8wXQ',
+//                 'iron_dist_quantity' => 'AVDyD1um05l',
+//                 'folic_distributed' => 'vM6dYoAvUAG',
+//                 'folic_dist_quantity' => 'py4cfz5laZm',
+//             ],
+//             'visit_3' => [
+//                 'date' => 'lmtJ9lYoUEf',
+//                 'pregnancy_weeks' => 'BpuIHGrsYHy',
+//                 'hb_value' => 'GPHGtrCNlzn',
+//                 'pcv_value' => 'QHubLgIFsd4',
+//                 'anemia_status' => 'yALb68EgM3I',
+//                 'referred_out' => 'X7mzeKB2Fel',
+//                 'mms_verification' => 'z5WmR6BNWP5',
+//                 'ifa_verification' => 'daZW6KlLAGb',
+//                 'mms_consumed' => 'SDG6DDmkPe7',
+//                 'mms_quantity' => 'C8MMPxf74jr',
+//                 'ifa_consumed' => 'dIO7GfQNrey',
+//                 'ifa_quantity' => 'ZvUKi5Xogb5',
+//                 'iron_consumed' => 'j6RVHsKWx0w',
+//                 'iron_quantity' => 'nXRAQmFSIlL',
+//                 'folic_consumed' => 'imiAhU7ikvz',
+//                 'folic_quantity' => 'ZzTBpDFX2kC',
+//                 'mms_distributed' => 'fTy8J8tM4Lu',
+//                 'mms_dist_quantity' => 'hWOTgeDZdou',
+//                 'ifa_distributed' => 'SG796XTYBXU',
+//                 'ifa_dist_quantity' => 'NwLktykRdv4',
+//                 'iron_distributed' => 'LyLPRT059ul',
+//                 'iron_dist_quantity' => 'VsKqqqPfyB0',
+//                 'folic_distributed' => 'ehWkCE1QlRg',
+//                 'folic_dist_quantity' => 'c1hmRTOweul',
+//             ],
+//                     'visit_4' => [
+//                 'date' => 'B0KZtE8Ls21',
+//                 'pregnancy_weeks' => 'akFrrdZHuTz',
+//                 'hb_value' => 'lTgiJrKMlfX',
+//                 'hb_value_val' => 'DbYj0NGNOZD',
+//                 'pcv_value' => 'nyLk5T16DTW',
+//                 'pcv_value_val' => 'bV2mE0JKCn7',
+//                 'anemia_status' => 'z4mPLpv2PfV',
+//                 'referred_out' => 'kAOPlOymuBp',
+//                 'mms_consumed' => 'WfFFCHqL1TU',
+//                 'mms_quantity' => 'Nu3ogKg1AEh',
+//                 'ifa_consumed' => 'QzLnGAJQ7Kj',
+//                 'ifa_quantity' => 'pcjMJGsr1cd',
+//                 'iron_consumed' => 'j00LkKvoPdX',
+//                 'iron_quantity' => 'uOommATfB1k',
+//                 'folic_consumed' => 'Tw7PFAVIToq',
+//                 'folic_quantity' => 'WbFGlZDiKCD',
+//                 'mms_verification' => 's0A3P0zguJ3',
+//                 'ifa_verification' => 'BdjPg1sjpCz',
+//                 'mms_distributed' => 'rrldhudrzep',
+//                 'mms_dist_quantity' => 'Af5CmtxaT7g',
+//                 'ifa_distributed' => 'D1tUdodXzVs',
+//                 'ifa_dist_quantity' => 'VcdXdjmZeGr',
+//                 'iron_distributed' => 'vlKai2IDrwh',
+//                 'iron_dist_quantity' => 'Le5bVhLiTqs',
+//                 'folic_distributed' => 'U4WyWbJJsfP',
+//                 'folic_dist_quantity' => 'QuA3n3z74pU',
+//             ],
+//             'visit_5' => [
+//                 'date' => 'NOAnvV7eRYP',
+//                 'pregnancy_weeks' => 'FoF57x1dvDL',
+//                 'hb_value' => 'k4Zv5mbXaBz',
+//                 'hb_value_val' => 'eSyVMYDYknE',
+//                 'pcv_value' => 'rD7BWkuyiAd',
+//                 'pcv_value_val' => 'Elt2gk0LPEZ',
+//                 'anemia_status' => 'f5fHcfVsqnw',
+//                 'referred_out' => 'TrNXyKyhMGN',
+//                 'mms_consumed' => 'zhDH34ByFDE',
+//                 'mms_quantity' => 'h3WJwhIQM6F',
+//                 'ifa_consumed' => 'kehfgUfaPH4',
+//                 'ifa_quantity' => 'PLAMa2suMGt',
+//                 'iron_consumed' => 'zEANbKb0m8Z',
+//                 'iron_quantity' => 'kyAEYOXR82r',
+//                 'folic_consumed' => 'Mat8mukToes',
+//                 'folic_quantity' => 'yADmBNwfqZr',
+//                 'mms_verification' => 'SLekjjCIGz4',
+//                 'ifa_verification' => 'xNVjh3Nzxyl',
+//                 'mms_distributed' => 'rPTQaHNCXON',
+//                 'mms_dist_quantity' => 'BU8ipOnhz7w',
+//                 'ifa_distributed' => 'uhBndLLB23Z',
+//                 'ifa_dist_quantity' => 'S2iB8lclzO5',
+//                 'iron_distributed' => 'zpjMw8BDlTA',
+//                 'iron_dist_quantity' => 'YYCFKFdfUiP',
+//                 'folic_distributed' => 'rMd87POWoKo',
+//                 'folic_dist_quantity' => 'DpJjV6GyVBO',
+//             ],
+//             'visit_6' => [
+//                 'date' => 'RTp5CeWuMYY',
+//                 'pregnancy_weeks' => 'dQwcBU9Dqwx',
+//                 'hb_value' => 'PEvK2pacOhn',
+//                 'hb_value_val' => 'ug00PQxNUec',
+//                 'pcv_value' => 'wbwasPu205R',
+//                 'pcv_value_val' => 'Dpo6n8Qh60b',
+//                 'anemia_status' => 'dhRqTKhRWvr',
+//                 'referred_out' => 'Xf8elyJMLeU',
+//                 'mms_consumed' => 'p0ZNBjvDD1O',
+//                 'mms_quantity' => 'bJsc0PVkTfi',
+//                 'ifa_consumed' => 'aC5va9fWS2O',
+//                 'ifa_quantity' => 'p1XWMZHC9dU',
+//                 'iron_consumed' => 'rt4MgP3f0PM',
+//                 'iron_quantity' => 'ncgX2xSNcuT',
+//                 'folic_consumed' => 'FbRZwJa6bMi',
+//                 'folic_quantity' => 'rjr0pikkq3W',
+//                 'mms_verification' => 'WIK8FcRzlYT',
+//                 'ifa_verification' => 'YZnNLYhUmf3',
+//                 'mms_distributed' => 'v9xR8ui8FeF',
+//                 'mms_dist_quantity' => 'ARv6ywIhflA',
+//                 'ifa_distributed' => 'nd8M0kAAk50',
+//                 'ifa_dist_quantity' => 'PBgM6yVXYb7',
+//                 'iron_distributed' => 'mThLHatli0t',
+//                 'iron_dist_quantity' => 'F8rG45GcmHc',
+//                 'folic_distributed' => 'cobFBhVDmlX',
+//                 'folic_dist_quantity' => 'QrEod7zEsAO',
+//             ],
+//                     'visit_7' => [
+//                 'date' => 'nWvaik5L4rj',
+//                 'pregnancy_weeks' => 'P9hnhlhMQp0',
+//                 'hb_value' => 'V1e40jrKrVD',
+//                 'hb_value_val' => 'imWWdPmHWNO',
+//                 'pcv_value' => 'm7bH8i7rnFe',
+//                 'pcv_value_val' => 'DI9tfQl2jat',
+//                 'anemia_status' => 'O7JXoJijbTs',
+//                 'referred_out' => 'XXB5rYRokz1',
+//                 'mms_consumed' => 'UHpfIyD4bSl',
+//                 'mms_quantity' => 'FQlDz2GJDsl',
+//                 'ifa_consumed' => 'wEuPA05Gb4X',
+//                 'ifa_quantity' => 'ckHBvZ7JEgo',
+//                 'iron_consumed' => 'vTKqfaQKhZ9',
+//                 'iron_quantity' => 'PRZyM733nQt',
+//                 'folic_consumed' => 'hPv6uVZ1Oho',
+//                 'folic_quantity' => 'ms5uHG8RvyK',
+//                 'mms_verification' => 'AYNrU6OrNsA',
+//                 'ifa_verification' => 'vGG1HidU8lv',
+//                 'mms_distributed' => 'mVm0DujXVe8',
+//                 'mms_dist_quantity' => 'LdDv684iXuS',
+//                 'ifa_distributed' => 'wDIUTqg6dhU',
+//                 'ifa_dist_quantity' => 'ZxKxKAGezrs',
+//                 'iron_distributed' => 'MaTwyK8OuVJ',
+//                 'iron_dist_quantity' => 'lS3B5O6h4DN',
+//                 'folic_distributed' => 'FDxsUsqZ91F',
+//                 'folic_dist_quantity' => 'XBnBSo9RaFO',
+//             ],
+//             'visit_8' => [
+//                 'date' => 'aJKxyI63Fnp',
+//                 'pregnancy_weeks' => 'bSJIz0coZSv',
+//                 'hb_value' => 'UQisB654QHM',
+//                 'hb_value_val' => 'wRHZdSN89AM',
+//                 'pcv_value' => 'W1EXTD7xVz5',
+//                 'pcv_value_val' => 'iGLT9Jqwt94',
+//                 'anemia_status' => 'DEq9wACM0HG',
+//                 'referred_out' => 'rs1U1LWyUhC',
+//                 'mms_consumed' => 'Sp8kJwvdh3s',
+//                 'mms_quantity' => 'usOub0MrUTK',
+//                 'ifa_consumed' => 'bozG501wB4t',
+//                 'ifa_quantity' => 'Noi3v9uVkdy',
+//                 'iron_consumed' => 'YfMqY6RvlYL',
+//                 'iron_quantity' => 'HQOfGxQb6Yq',
+//                 'folic_consumed' => 'PwPP2iGZ55Z',
+//                 'folic_quantity' => 'KglQjy9PfMw',
+//                 'mms_verification' => 'NvoBZSZ0By9',
+//                 'ifa_verification' => 'IP3iZNropA0',
+//                 'mms_distributed' => 'J9xdagfFVlz',
+//                 'mms_dist_quantity' => 'Bn3mpUFzenJ',
+//                 'ifa_distributed' => 'yooYpR1C9YZ',
+//                 'ifa_dist_quantity' => 'RCGDLkqykJG',
+//                 'iron_distributed' => 'Vkk3BDSJRR2',
+//                 'iron_dist_quantity' => 'dWqJOvNgUp8',
+//                 'folic_distributed' => 'V0JbW2gjJEg',
+//                 'folic_dist_quantity' => 'b8vLGOdDpwQ',
+//             ],
+
+
+//         ];
+
+//     $data = [];
+
+//     foreach ($response['events'] as $event) {
+//         $orgPath = $this->resolveOrgUnitPath($event['orgUnit']);
+
+//         // Flatten data values
+//         $dv = [];
+//         foreach ($event['dataValues'] as $v) {
+//             $dv[$v['dataElement']] = $v['value'];
+//         }
+
+        
+//         $record = [
+//             'national'         => $orgPath['national'],
+//             'state'            => $orgPath['district'],
+//             'lga'              => $orgPath['chiefdom'],
+//             'ward'             => $orgPath['facility'],
+//             'facility'         => $orgPath['facility'],
+//             'mms_registration_number' => $dv['twosgVQS0K6'] ?? null,
+//             'anemia_cohort'    => $dv['Vt8s4it9uEJ'] ?? null,
+//             'client_name'      => $dv['DE2VYdK5ffQ'] ?? null,
+//             'card_number'      => $dv['b0iyCEP0tUJ'] ?? null,
+//             'phone_number'     => $dv['j8T5OTW3kFO'] ?? null,
+//             'age'              => $dv['GjlJHLzLrcm'] ?? null,
+//             'anc_attendance'   => $dv['V9SaodVp23X'] ?? null,
+//             'anc_visits_to_date' => $dv['q85UZEzhqAS'] ?? null,
+//             'enrollment_date'  => $event['eventDate'],
+//             'created'          => $event['created'],
+//             'last_updated'     => $event['lastUpdated'],
+//         ];
+
+//         // Add visit data
+//         foreach ($visitMap as $visitKey => $fields) {
+//             $visitData = [];
+//             foreach ($fields as $label => $deId) {
+//                 $visitData[$label] = $dv[$deId] ?? null;
+//             }
+//             $record[$visitKey] = $visitData;
+//         }
+
+//         $data[] = $record;
+//     }
+
+//     return $data;
+// }
+public function MmsTrackedEntities($page = 1, $pageSize = 50)
+{
+    $programId = 'jda00Y7FwvS'; // Replace with your actual program ID
+    $orgUnitId = 'UXz7xu2jGGr'; // Replace with your actual org unit ID
+
+    $params = http_build_query([
+        'program' => $programId,
+        'orgUnit' => $orgUnitId,
+        'ouMode' => 'DESCENDANTS',
+        'fields' => 'event,eventDate,orgUnit,dataValues[dataElement,value],created,lastUpdated',
+        'page' => $page,
+        'pageSize' => $pageSize,
+        'paging' => 'true'
+    ]);
+
+    $endpoint = "/events.json?$params";
+    $response = $this->request($endpoint); // Make sure this method exists and returns decoded JSON
+
+    if (!isset($response['events'])) {
+        error_log("No events found in response.");
+        return [];
+    }
+
+    return $response['events'];
+}
+
+
+
         /** ---------------- FACILITY REGISTER REPORTS -------------------- **/
         //ANC REGISTERS DATA
         //APRIL

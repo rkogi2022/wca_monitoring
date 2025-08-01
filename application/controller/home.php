@@ -19,11 +19,12 @@ class Home extends Controller
     {
         session_start();
         if (!isset($_SESSION['user_email'])) {
-            echo json_encode(['error' => 'Not logged in']);
+            header("Location: " . URL . "login/index");
             exit;
-        } 
+        }
+
         require APP . 'view/_templates/sessions.php';
-        require APP . 'view/_templates/header.php';
+        require APP . 'view/_templates/home_header.php';
         require APP . 'view/home/index.php';
     }
 
