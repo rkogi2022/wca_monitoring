@@ -27,12 +27,12 @@
 
      
     <div class="card" style="background-color:#e600a0;" 
-           onClick="to_url('<?php echo URL . 'inventoryassignment'; ?>')">
-        <b style="color: #fff; margin-left:3rem; font-family: ArchivoBlack; font-size:20px;">SSV MMS</b>
+           onClick="to_url('<?php echo URL . 'mmssitesupervision/index'; ?>')">
+        <b style="color: #fff; margin-left:3rem; font-family: ArchivoBlack; font-size:20px;">MMS PILOT SITE SUPERVISION</b>
     </div>
     
             <div class="card" style="background-color:#d5f4f7;" 
-           onClick="to_url('<?php echo URL . 'facilityregisters/ancapril'; ?>')">
+           onClick="to_url('<?php echo URL . 'quaterlymonitoring/index'; ?>')">
         <b style="color: #20253a; margin-left:3rem; font-family: ArchivoBlack; font-size:20px;">SFS MONITORING TOOL</b>
       </div>
 

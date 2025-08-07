@@ -38,7 +38,7 @@ class vsw extends Controller
         $clients = $clients['entities'];
 
         require APP . 'view/_templates/sessions.php';
-        require APP . 'view/_templates/header.php';
+        require APP . 'view/_templates/home_header.php';
         require APP . 'view/vsw/index.php';
     }
 

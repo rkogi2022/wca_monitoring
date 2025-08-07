@@ -1,6 +1,6 @@
 <?php
 
-class treatmentstatus extends Controller
+class quaterlymonitoring extends Controller
 {
     public function getOrgUnitInfo($orgUnitId)
     {
@@ -17,7 +17,9 @@ class treatmentstatus extends Controller
         echo json_encode($orgUnitDetails);
         exit;
     }
-    public function syphilistracing()
+
+  
+    public function index($programId = 'jda00Y7FwvS')
     {
         session_start();
 
@@ -31,18 +33,20 @@ class treatmentstatus extends Controller
             exit();
         }
 
-        // This returns ['events' => [...]]
-        $result = $this->model->getSyphilisTracingEvents();
+        // Fetch the data events using your custom model function
+        $dataEvents = $this->model->QMT_ANC_Events($programId);
 
-        // Extract events or default to empty array
-        $syphilisEvents = $result['events'] ?? [];
+        // Access only the events list
+        // $events = $dataEvents['events'];
+        $events = array_slice($dataEvents['events'], 0,5);
 
+        // Load views
         require APP . 'view/_templates/sessions.php';
         require APP . 'view/_templates/header.php';
-        require APP . 'view/treatmentstatus/treatmentform.php';
+        require APP . 'view/quaterlymonitoring/index.php';
     }
 
-    public function viewsyphilisclients($eventId)
+        public function stock($programId = 'jda00Y7FwvS')
     {
         session_start();
 
@@ -56,14 +60,19 @@ class treatmentstatus extends Controller
             exit();
         }
 
-        $clients = $this->model->getClientsByEvent($eventId);
-        
+        // Fetch the data events using your custom model function 
+        $dataEvents = $this->model->QMT_STOCK_Events($programId);
+        // Access only the events list
+        // $events = $dataEvents['events'];
+         $events = array_slice($dataEvents['events'], 0,10);
+
+        // Load views
         require APP . 'view/_templates/sessions.php';
         require APP . 'view/_templates/header.php';
-
-        // Pass both $clients and $eventId to the view
-        require APP . 'view/treatmentstatus/clientdetail.php';
+        require APP . 'view/quaterlymonitoring/stock.php';
     }
+
+
 
 
 

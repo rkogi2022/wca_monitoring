@@ -32,7 +32,7 @@ class Home extends Controller
     {
         session_start();
         if (!isset($_SESSION['user_email'])) {
-            echo json_encode(['error' => 'Not logged in']);
+            header("Location: " . URL . "login/index");
             exit;
         }
         if ($this->model === null) {

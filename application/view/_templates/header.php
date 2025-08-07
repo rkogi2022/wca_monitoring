@@ -152,67 +152,23 @@
 
 <body>
 
-<div class="top-nav navbar navbar-expand-lg navbar-light bg-white px-3">
+<div class="top-nav navbar navbar-expand-lg navbar-light bg-white px-3 w-100">
     <a href="<?php echo URL; ?>home" class="navbar-brand">
         <img src="<?php echo URL; ?>img/ea_logo.png" alt="logo" />
     </a>
 
-    <div class="nav-menu">
-        <div class="nav-item dropdown">
-            <span class="nav-link dropdown-toggle">FACILITY REGISTERS</span>
-            <div class="dropdown-menu">
-
-                <!-- ANC REGISTERS -->
-                <div class="dropdown-submenu">
-                    <a class="dropdown-item dropdown-toggle" href="#">ANC REGISTERS</a>
-                    <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="<?= URL ?>facilityregisters/ancapril">April</a></li>
-                        <li><a class="dropdown-item" href="<?= URL ?>facilityregisters/ancmay">May</a></li>
-                        <li><a class="dropdown-item" href="<?= URL ?>facilityregisters/ancjune">June</a></li>
-                    </ul>
-                </div>
-
-                <!-- HTC REGISTERS -->
-                <div class="dropdown-submenu">
-                    <a class="dropdown-item dropdown-toggle" href="#">HTC REGISTERS</a>
-                    <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="<?= URL ?>facilityregisters/htcapril">April</a></li>
-                        <li><a class="dropdown-item" href="<?= URL ?>facilityregisters/htcmay">May</a></li>
-                        <li><a class="dropdown-item" href="<?= URL ?>facilityregisters/htcjune">June</a></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
+    <!-- Centered navigation -->
+    <div class="d-flex mx-auto gap-4">
         <div class="nav-item">
-        <a class="nav-link" href="<?= URL ?>treatmentstatus/syphilistracing">TREATMENT STATUS</a>
+            <a class="nav-link" href="<?= URL ?>quaterlymonitoring/index">SHEET 1</a>
         </div>
-
-        <div class="nav-item dropdown">
-            <span class="nav-link dropdown-toggle">COMMODITIES</span>
-            <div class="dropdown-menu">
-                <a class="dropdown-item" href="<?= URL ?>commodities/index">Stock Room</a>
-                <a class="dropdown-item" href="<?= URL ?>commodities/labstock">Lab</a>
-                <a class="dropdown-item" href="<?= URL ?>commodities/pharmacystock">Pharmacy</a>
-                <a class="dropdown-item" href="<?= URL ?>commodities/counsellingstock">Counselling & Testing Room</a>
-                <a class="dropdown-item" href="<?= URL ?>commodities/injectionstock">Injection Room</a>
-                                <!-- ANC ROOMS -->
-                <div class="dropdown-submenu">
-                    <a class="dropdown-item dropdown-toggle" href="#">ANC ROOMS</a>
-                    <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="<?= URL ?>commodities/ancroom1stock">ANC Room 1</a></li>
-                        <li><a class="dropdown-item" href="<?= URL ?>commodities/ancroom2stock">ANC Room 2</a></li>
-                        <li><a class="dropdown-item" href="<?= URL ?>commodities/ancroom3stock">ANC Room 3</a></li>
-                        <li><a class="dropdown-item" href="<?= URL ?>commodities/ancroom4stock">ANC Room 4</a></li>
-                    </ul>
-                </div>
-                <a class="dropdown-item" href="<?= URL ?>commodities/otherroomstock">Other Rooms</a>
-                <a class="dropdown-item" href="<?= URL ?>commodities/inventoryreport">Inventory Manager Report</a>
-            </div>
+        <div class="nav-item">
+            <a class="nav-link" href="<?= URL ?>quaterlymonitoring/stock">SHEET 2</a>
         </div>
     </div>
 
-    <div class="profile-container">
+    <!-- Profile container -->
+    <div class="profile-container ms-auto">
         <?php 
         if (isset($_SESSION['user_email'])) {
             $user_email = $_SESSION['user_email'];
@@ -230,40 +186,12 @@
                         <a href='" . URL . "login/logout' class='bt-logout'>LOGOUT</a>
                     </div>
                 </div>
-
-                <script>
-                    function toggleProfileCard() {
-                        const card = document.getElementById('profileCard');
-                        if (card.style.display === 'none') {
-                            fetchUserProfile();
-                            card.style.display = 'block';
-                        } else {
-                            card.style.display = 'none';
-                        }
-                    }
-
-                    function fetchUserProfile() {
-                        fetch('" . URL . "home/getUserProfile')
-                        .then(response => response.json())
-                        .then(data => {
-                            document.getElementById('cardName').innerText = data.name;
-                            document.getElementById('cardEmail').innerText = data.email;
-                        });
-                    }
-
-                    document.addEventListener('click', function(e) {
-                        const card = document.getElementById('profileCard');
-                        const trigger = document.getElementById('profileTrigger');
-                        if (!card.contains(e.target) && !trigger.contains(e.target)) {
-                            card.style.display = 'none';
-                        }
-                    });
-                </script>
             ";
         }
         ?>
     </div>
 </div>
+
 
 <!-- Scripts -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>      
