@@ -442,14 +442,181 @@
 
     //  Dummy predefined variable names
     const customHeaders = [
-        "Organisation Unit Name",
-        "Last Updated On",
-        "Visit Date",
-        "MRN",
-        "Patient Type",
-        "First Name",
-        "Last Name",
-        "GPS Location"
+
+        "qm001_creator",
+        "qm002_country",
+        "qm003_district",
+        "qm004_chiefdom",
+        "qm005_faclty",
+        "qm006_event_date",
+        "qm007_mt_name",
+        "qm008_survey_type",
+        "qm101_anc_reg_avail",
+        "qm101ai_num_syppos_anc",
+        "qm101a_explain_why_not",
+        "qm101b_other_anc_tool",
+        "qm102_htc_reg_avail",
+        "qm102ai_num_syppos_htc",
+        "qm102bi_explain_why_not",
+        "qm102ci_other_anc_tool",
+        "qm200_syppos_record",
+        "qm21ai_initials",
+        "qm21aii_reg_no",
+        "qm21b_htc_syp_pos",
+        "qm21c_anc_syp_pos",
+        "qm21d_date_test_postv",
+        "qm21e_chart_trace",
+        "qm21f_syp_postv_chart",
+        "qm21fi_expln_discrepancy",
+        "qm21g_bzp_on_chart",
+        "qm21gi_no_recal_event",
+        "qm21h_bzp_dosage_onchart",
+        "qm21i_comments",
+
+        "qm22ai_initials",
+        "qm22aii_reg_no",
+        "qm22b_htc_syp_pos",
+        "qm22c_anc_syp_pos",
+        "qm22d_date_test_postv",
+        "qm22e_chart_trace",
+        "qm22f_syp_postv_chart",
+        "qm22fi_expln_discrepancy",
+        "qm22g_bzp_on_chart",
+        "qm22gi_no_recal_event",
+        "qm22h_bzp_dosage_onchart",
+        "qm22i_comments",
+
+        "qm23ai_initials",
+        "qm23aii_reg_no",
+        "qm23b_htc_syp_pos",
+        "qm23c_anc_syp_pos",
+        "qm23d_date_test_postv",
+        "qm23e_chart_trace",
+        "qm23f_syp_postv_chart",
+        "qm23fi_expln_discrepancy",
+        "qm23g_bzp_on_chart",
+        "qm23gi_no_recal_event",
+        "qm23h_bzp_dosage_onchart",
+        "qm23i_comments",
+
+        "qm24ai_initials",
+        "qm24aii_reg_no",
+        "qm24b_htc_syp_pos",
+        "qm24c_anc_syp_pos",
+        "qm24d_date_test_postv",
+        "qm24e_chart_trace",
+        "qm24f_syp_postv_chart",
+        "qm24fi_expln_discrepancy",
+        "qm24g_bzp_on_chart",
+        "qm24gi_no_recal_event",
+        "qm24h_bzp_dosage_onchart",
+        "qm24i_comments",
+
+        "qm25ai_initials",
+        "qm25aii_reg_no",
+        "qm25b_htc_syp_pos",
+        "qm25c_anc_syp_pos",
+        "qm25d_date_test_postv",
+        "qm25e_chart_trace",
+        "qm25f_syp_postv_chart",
+        "qm25fi_expln_discrepancy",
+        "qm25g_bzp_on_chart",
+        "qm25gi_no_recal_event",
+        "qm25h_bzp_dosage_onchart",
+        "qm25i_comments",
+
+        "qm26ai_initials",
+        "qm26aii_reg_no",
+        "qm26b_htc_syp_pos",
+        "qm26c_anc_syp_pos",
+        "qm26d_date_test_postv",
+        "qm26e_chart_trace",
+        "qm26f_syp_postv_chart",
+        "qm26fi_expln_discrepancy",
+        "qm26g_bzp_on_chart",
+        "qm26gi_no_recal_event",
+        "qm26h_bzp_dosage_onchart",
+        "qm26i_comments",
+
+        "qm27ai_initials",
+        "qm27aii_reg_no",
+        "qm27b_htc_syp_pos",
+        "qm27c_anc_syp_pos",
+        "qm27d_date_test_postv",
+        "qm27e_chart_trace",
+        "qm27f_syp_postv_chart",
+        "qm27fi_expln_discrepancy",
+        "qm27g_bzp_on_chart",
+        "qm27gi_no_recal_event",
+        "qm27h_bzp_dosage_onchart",
+        "qm27i_comments",
+
+        "qm28ai_initials",
+        "qm28aii_reg_no",
+        "qm28b_htc_syp_pos",
+        "qm28c_anc_syp_pos",
+        "qm28d_date_test_postv",
+        "qm28e_chart_trace",
+        "qm28f_syp_postv_chart",
+        "qm28fi_expln_discrepancy",
+        "qm28g_bzp_on_chart",
+        "qm28gi_no_recal_event",
+        "qm28h_bzp_dosage_onchart",
+        "qm28i_commentsv",
+
+        "qm29ai_initials",
+        "qm29aii_reg_no",
+        "qm29b_htc_syp_pos",
+        "qm29c_anc_syp_pos",
+        "qm29d_date_test_postv",
+        "qm29e_chart_trace",
+        "qm29f_syp_postv_chart",
+        "qm29fi_expln_discrepancy",
+        "qm29g_bzp_on_chart",
+        "qm29gi_no_recal_event",
+        "qm29h_bzp_dosage_onchart",
+        "qm29i_commentsv",
+
+        "qm210ai_initials",
+        "qm210aii_reg_no",
+        "qm210b_htc_syp_pos",
+        "qm210c_anc_syp_pos",
+        "qm210d_date_test_postv",
+        "qm210e_chart_trace",
+        "qm210f_syp_postv_chart",
+        "qm210fi_expln_discrepancy",
+        "qm210g_bzp_on_chart",
+        "qm210gi_no_recal_event",
+        "qm210h_bzp_dosage_onchart",
+        "qm210i_commentsv",
+
+        "qm211ai_initials",
+        "qm211aii_reg_no",
+        "qm211b_htc_syp_pos",
+        "qm211c_anc_syp_pos",
+        "qm211d_date_test_postv",
+        "qm211e_chart_trace",
+        "qm211f_syp_postv_chart",
+        "qm211fi_expln_discrepancy",
+        "qm211g_bzp_on_chart",
+        "qm211gi_no_recal_event",
+        "qm211h_bzp_dosage_onchart",
+        "qm211i_commentsv",
+
+        "qm212ai_initials",
+        "qm212aii_reg_no",
+        "qm212b_htc_syp_pos",
+        "qm212c_anc_syp_pos",
+        "qm212d_date_test_postv",
+        "qm212e_chart_trace",
+        "qm212f_syp_postv_chart",
+        "qm212fi_expln_discrepancy",
+        "qm212g_bzp_on_chart",
+        "qm212gi_no_recal_event",
+        "qm212h_bzp_dosage_onchart",
+        "qm212i_commentsv",
+
+
     ];
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -465,12 +632,13 @@
         const ths = table.querySelectorAll('thead th');
 
         ths.forEach((th, index) => {
-            const headerText = th.textContent.trim();
+            const labelText = th.textContent?.trim() || '';
+            const fieldValue = typeof customHeaders[index] !== "undefined" ? customHeaders[index] : labelText;
 
             modalBody.innerHTML += `
                 <div class="mb-3">
-                    <label class="form-label">${headerText}</label>
-                    <input type="text" class="form-control" value="${headerText}" data-index="${index}">
+                    <label class="form-label">${labelText}</label>
+                    <input type="text" class="form-control" value="${fieldValue}" data-index="${index}">
                 </div>
             `;
         });
@@ -479,22 +647,26 @@
         modal.show();
     }
 
-
     function saveAndDownload() {
         const inputs = document.querySelectorAll('#headerInputs input');
         const newHeaders = Array.from(inputs).map(input => input.value.trim());
 
-        // Clone the table to avoid altering the visible one
-        const tempTable = table.cloneNode(true);
-        const ths = tempTable.querySelectorAll('thead th');
+        // Get rows from tbody
+        const rows = Array.from(table.querySelectorAll('tbody tr'));
+        const data = rows.map(row =>
+            Array.from(row.querySelectorAll('td')).map(td => td.textContent.trim())
+        );
 
-        newHeaders.forEach((newHeader, i) => {
-            if (ths[i]) ths[i].innerText = newHeader;
-        });
+        // Prepend headers
+        data.unshift(newHeaders);
 
-        const wb = XLSX.utils.table_to_book(tempTable, { sheet: "Event Data" });
-        XLSX.writeFile(wb, "Quartery_Monitoring_Tool_Data(sheet1).xlsx");
+        // Convert to worksheet and save
+        const ws = XLSX.utils.aoa_to_sheet(data);
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, "Event Data");
+        XLSX.writeFile(wb, "MMS_PW_Adherence.xlsx");
 
+        // Close modal
         const modal = bootstrap.Modal.getInstance(document.getElementById('headerModal'));
         modal.hide();
     }

@@ -481,14 +481,199 @@
 
     //  Dummy predefined variable names
     const customHeaders = [
-        "Organisation Unit Name",
-        "Last Updated On",
-        "Visit Date",
-        "MRN",
-        "Patient Type",
-        "First Name",
-        "Last Name",
-        "GPS Location"
+        "qm001_creator",
+        "qm002_country",
+        "qm003_district",
+        "qm004_chiefdom",
+        "qm005_faclty",
+        "qm006_event_date",
+        "qm007_mt_name",
+        "qm008_survey_type",
+
+        "qm310_stkroom_visit",
+        "qm310_no_why",
+        "qm310a_dual_test_avail",
+        "qm310a_exp_date",
+        "qm310b_rapid_test_avail",
+        "qm310b_exp_date",
+        "qm310c_hivdet_avail",
+        "qm310c_exp_date",
+        "qm310d_bioline_avail",
+        "qm310d_exp_date",
+        "qm310e_unigold_avail",
+        "qm310e_exp_date",
+        "qm310f_bzp_avail",
+        "qm310f_exp_date",
+
+        "qm320_lab_visit",
+        "qm320_no_why",
+        "qm320a_dual_test_avail",
+        "qm320a_exp_date",
+        "qm320b_rapid_test_avail",
+        "qm320b_exp_date",
+        "qm320c_hivdet_avail",
+        "qm320c_exp_date",
+        "qm320d_bioline_avail",
+        "qm320d_exp_date",
+        "qm320e_unigold_avail",
+        "qm320e_exp_date",
+        "qm320f_bzp_avail",
+        "qm320f_exp_date",
+
+        "qm330_pharmacy_visit",
+        "qm330_no_why",
+        "qm330a_dual_test_avail",
+        "qm330a_exp_date",
+        "qm330b_rapid_test_avail",
+        "qm330b_exp_date",
+        "qm330c_hivdet_avail",
+        "qm330c_exp_date",
+        "qm330d_bioline_avail",
+        "qm330d_exp_date",
+        "qm330e_unigold_avail",
+        "qm330e_exp_date",
+        "qm330f_bzp_avail",
+        "qm330f_exp_date",
+
+        "qm340_counsel_visit",
+        "qm340_no_why",
+        "qm340a_dual_test_avail",
+        "qm340a_exp_date",
+        "qm340b_rapid_test_avail",
+        "qm340b_exp_date",
+        "qm340c_hivdet_avail",
+        "qm340c_exp_date",
+        "qm340d_bioline_avail",
+        "qm340d_exp_date",
+        "qm340e_unigold_avail",
+        "qm340e_exp_date",
+        "qm340f_bzp_avail",
+        "qm340f_exp_date",
+
+        "qm350_inj_room_visit",
+        "qm350_no_why",
+        "qm350a_dual_test_avail",
+        "qm350a_exp_date",
+        "qm350b_rapid_test_avail",
+        "qm350b_exp_date",
+        "qm350c_hivdet_avail",
+        "qm350c_exp_date",
+        "qm350d_bioline_avail",
+        "qm350d_exp_date",
+        "qm350e_unigold_avail",
+        "qm350e_exp_date",
+        "qm350f_bzp_avail",
+        "qm350f_exp_date",
+
+        "qm360_anc1_visit",
+        "qm360_no_why",
+        "qm360a_dual_test_avail",
+        "qm360a_exp_date",
+        "qm360b_rapid_test_avail",
+        "qm360b_exp_date",
+        "qm360c_hivdet_avail",
+        "qm360c_exp_date",
+        "qm360d_bioline_avail",
+        "qm360d_exp_date",
+        "qm360e_unigold_avail",
+        "qm360e_exp_date",
+        "qm360f_bzp_avail",
+        "qm360f_exp_date",
+
+        "qm370_anc2_visit",
+        "qm370_no_why",
+        "qm370a_dual_test_avail",
+        "qm370a_exp_date",
+        "qm370b_rapid_test_avail",
+        "qm370b_exp_date",
+        "qm370c_hivdet_avail",
+        "qm370c_exp_date",
+        "qm370d_bioline_avail",
+        "qm370d_exp_date",
+        "qm370e_unigold_avail",
+        "qm370e_exp_date",
+        "qm370f_bzp_avail",
+        "qm370f_exp_date",
+
+        "qm380_anc2_visit",
+        "qm380_no_why",
+        "qm380a_dual_test_avail",
+        "qm380a_exp_date",
+        "qm380b_rapid_test_avail",
+        "qm380b_exp_date",
+        "qm380c_hivdet_avail",
+        "qm380c_exp_date",
+        "qm380d_bioline_avail",
+        "qm380d_exp_date",
+        "qm380e_unigold_avail",
+        "qm380e_exp_date",
+        "qm380f_bzp_avail",
+        "qm380f_exp_date",
+
+        "qm390_anc2_visit",
+        "qm390_no_why",
+        "qm390a_dual_test_avail",
+        "qm390a_exp_date",
+        "qm390b_rapid_test_avail",
+        "qm390b_exp_date",
+        "qm390c_hivdet_avail",
+        "qm390c_exp_date",
+        "qm390d_bioline_avail",
+        "qm390d_exp_date",
+        "qm390e_unigold_avail",
+        "qm390e_exp_date",
+        "qm390f_bzp_avail",
+        "qm390f_exp_date",
+
+        "qm3100_other_room_visit",
+        "qm3100_specify_other",
+        "qm3100a_dual_test_avail",
+        "qm3100a_exp_date",
+        "qm3100b_rapid_test_avail",
+        "qm3100b_exp_date",
+        "qm3100c_hivdet_avail",
+        "qm3100c_exp_date",
+        "qm3100d_bioline_avail",
+        "qm3100d_exp_date",
+        "qm3100e_unigold_avail",
+        "qm3100e_exp_date",
+        "qm3100f_bzp_avail",
+        "qm3100f_exp_date",
+
+        "qm401_dual_test_stkout",
+        "qm402_rapid_test_stkout",
+        "qm403_no_test_rapid_stkout",
+        "qm403_testkit_stkout_time",
+        "qm501_no_treat_bzp_stkout",
+        "qm501_bzp_stkout_time",
+        "qm502_bzp_record_revw",
+        "qm502a_why_not",
+        "qm502b_specify_record_revw",
+        "qm502b_other",
+        "qm503_bzp_stkout_record",
+        "qm503a_stkout_startdate",
+        "qm503b_stkout_enddate",
+        "qm503c_stkout_ongoing",
+        "qm503i_bzp_2nd_stkout",
+        "qm503i_bzp_avail",
+        "qm503ii_new_bzp_stk_clarify",
+        "qm503d_stkout_startdate",
+        "qm503e_stkout_enddate",
+        "qm503f_stkout_ongoing",
+        "qm600_bzp_record_revw",
+        "qm701a_initials",
+        "qm701b_report_event",
+        "qm701a_initials",
+        "qm701b_report_event",
+        "qm701a_initials",
+        "qm701b_report_event",
+        "qm701a_initials",
+        "qm701b_report_event",
+        "qm701a_initials",
+        "qm701b_report_event",
+
+        "qm009_last_updated",
+
     ];
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -504,12 +689,13 @@
         const ths = table.querySelectorAll('thead th');
 
         ths.forEach((th, index) => {
-            const headerText = th.textContent.trim();
+            const labelText = th.textContent?.trim() || '';
+            const fieldValue = typeof customHeaders[index] !== "undefined" ? customHeaders[index] : labelText;
 
             modalBody.innerHTML += `
                 <div class="mb-3">
-                    <label class="form-label">${headerText}</label>
-                    <input type="text" class="form-control" value="${headerText}" data-index="${index}">
+                    <label class="form-label">${labelText}</label>
+                    <input type="text" class="form-control" value="${fieldValue}" data-index="${index}">
                 </div>
             `;
         });
@@ -518,22 +704,26 @@
         modal.show();
     }
 
-
     function saveAndDownload() {
         const inputs = document.querySelectorAll('#headerInputs input');
         const newHeaders = Array.from(inputs).map(input => input.value.trim());
 
-        // Clone the table to avoid altering the visible one
-        const tempTable = table.cloneNode(true);
-        const ths = tempTable.querySelectorAll('thead th');
+        // Get rows from tbody
+        const rows = Array.from(table.querySelectorAll('tbody tr'));
+        const data = rows.map(row =>
+            Array.from(row.querySelectorAll('td')).map(td => td.textContent.trim())
+        );
 
-        newHeaders.forEach((newHeader, i) => {
-            if (ths[i]) ths[i].innerText = newHeader;
-        });
+        // Prepend headers
+        data.unshift(newHeaders);
 
-        const wb = XLSX.utils.table_to_book(tempTable, { sheet: "Event Data" });
-        XLSX.writeFile(wb, "Quartery_Monitoring_Tool_Data(sheet2).xlsx");
+        // Convert to worksheet and save
+        const ws = XLSX.utils.aoa_to_sheet(data);
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, "Event Data");
+        XLSX.writeFile(wb, "MMS_PW_Adherence.xlsx");
 
+        // Close modal
         const modal = bootstrap.Modal.getInstance(document.getElementById('headerModal'));
         modal.hide();
     }
