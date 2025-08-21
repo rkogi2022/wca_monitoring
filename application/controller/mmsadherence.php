@@ -37,18 +37,13 @@ class mmsadherence extends Controller
         $dataEvents = $this->model->MmsDataEvents($programId);
 
         // Access only the events list
-        // $events = $dataEvents['events'];
-        $events = array_slice($dataEvents['events'], 0,5);
+        $events = $dataEvents['events'];
+        // $events = array_slice($dataEvents['events'], 0,5);
 
         // Load views
         require APP . 'view/_templates/sessions.php';
         require APP . 'view/_templates/home_header.php';
         require APP . 'view/mms_adherence/index.php';
     }
-
-
-
-
-
 
 }

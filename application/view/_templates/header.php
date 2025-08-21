@@ -165,6 +165,9 @@
         <div class="nav-item">
             <a class="nav-link" href="<?= URL ?>quaterlymonitoring/stock">SHEET 2</a>
         </div>
+                <div class="nav-item">
+            <a class="nav-link" href="<?= URL ?>quaterlymonitoring/combined">SHEET 3</a>
+        </div>
     </div>
 
     <!-- Profile container -->

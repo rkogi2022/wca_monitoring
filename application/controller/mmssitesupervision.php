@@ -17,8 +17,7 @@ class mmssitesupervision extends Controller
         echo json_encode($orgUnitDetails);
         exit;
     }
-
-  
+    
     public function index($programId = 'gpkxBugayWk')
     {
         session_start();
@@ -37,8 +36,8 @@ class mmssitesupervision extends Controller
         $dataEvents = $this->model->Mms_Site_Sup_Events($programId);
 
         // Access only the events list
-        // $events = $dataEvents['events'];
-        $events = array_slice($dataEvents['events'], 0,10);
+        $events = $dataEvents['events'];
+        // $events = array_slice($dataEvents['events'], 0,10);
 
         // Load views
         require APP . 'view/_templates/sessions.php';

@@ -161,7 +161,7 @@ class Model
 
     private function fetchData($programId)
     {
-        $url = "/events.json?program=$programId&paging=false&fields=event,eventDate,orgUnit,completedBy,lastUpdated,dataValues[dataElement,value]";
+        $url = "/events.json?program=$programId&skipPaging=true&fields=event,eventDate,orgUnit,completedBy,lastUpdated,dataValues[dataElement,value]";
         $fullUrl = $this->apiUrl . $url;
 
         error_log("Fetching from URL: $fullUrl"); // Debug the URL
@@ -206,7 +206,7 @@ class Model
     public function VswTrackedEntities()
     {
         $programId = 'DC4M6XYmWji';
-        $url = "/trackedEntityInstances.json?program=$programId&ouMode=ALL&paging=false&fields=trackedEntityInstance,orgUnit,lastUpdated,attributes[attribute,value]";
+        $url = "/trackedEntityInstances.json?program=$programId&ouMode=ALL&skipPaging=true&fields=trackedEntityInstance,orgUnit,lastUpdated,attributes[attribute,value]";
 
         $response = $this->request($url);
 
