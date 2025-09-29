@@ -18,7 +18,42 @@ class mmsadherence extends Controller
         exit;
     }
 
-  
+    public function fetchEvents($programId = 'jda00Y7FwvS')
+    {
+        session_start();
+        if (!isset($_SESSION['user_email'])) {
+            header('HTTP/1.1 401 Unauthorized');
+            echo json_encode(['error' => 'Unauthorized']);
+            exit();
+        }
+
+        if ($this->model === null) {
+            header('HTTP/1.1 500 Internal Server Error');
+            echo json_encode(['error' => 'Model not loaded']);
+            exit();
+        }
+
+        // Fetch events from your model
+        $dataEvents = $this->model->MmsDataEvents($programId);
+
+        // Optional: only send needed fields
+        $events = [];
+        foreach ($dataEvents['events'] as $event) {
+            $events[] = [
+                'event_id'      => $event['event'] ?? '',
+                'orgUnit'       => $event['orgUnit'] ?? '',
+                'completedBy'   => $event['completedBy'] ?? '',
+                'lastUpdated'   => $event['lastUpdated'] ?? '',
+                'eventDate'     => $event['eventDate'] ?? '',
+                'dataValues'    => $event['dataValues'] ?? [],
+            ];
+        }
+
+        header('Content-Type: application/json');
+        echo json_encode(['events' => $events]);
+        exit;
+    }
+
     public function index($programId = 'jda00Y7FwvS')
     {
         session_start();

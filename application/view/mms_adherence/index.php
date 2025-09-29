@@ -22,6 +22,7 @@
   <div class="card-header">
     <i class="fas fa-table me-1"></i> MMS Adherence Data
   </div>
+  <div id="loading" style="display:none;">Loading...</div>
   <div class="card-body table-responsive">
     <?php if (!empty($events)): ?>
       <table id="datatablesSimple" class="table table-bordered table-striped">
@@ -478,7 +479,7 @@
             <td><?= htmlspecialchars($event["visit8_iron_quantity"] ?? "") ?></td>
             <td><?= htmlspecialchars($event["visit8_folic_acid_distributed"] ?? "") ?></td>
             <td><?= htmlspecialchars($event["visit8_folic_acid_quantity"] ?? "") ?></td>
-            <td><?= !empty($event["lastUpdated"]) ? date('Y-m-d', strtotime($event["lastUpdated"])) : "" ?></td>
+            <td><?= htmlspecialchars($event['lastUpdated'] ?? '') ?></td>
         </tr>
 
         <?php endforeach; ?>
@@ -517,6 +518,7 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/simple-datatables@latest" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
 <script>
     const table = document.getElementById('datatablesSimple');

@@ -485,7 +485,7 @@
             <td><?= htmlspecialchars($event['9.9.c Proposed Solution/Intervention'] ?? '') ?></td>
             <td><?= htmlspecialchars($event['9.9.d Responsible'] ?? '') ?></td>
             <td><?= htmlspecialchars($event['9.9.e Issue Resolved? (fill on subsequent visit)'] ?? '') ?></td>
-            <td><?= !empty($event["lastUpdated"]) ? date('Y-m-d', strtotime($event["lastUpdated"])) : (!empty($event["eventDate"]) ? date('Y-m-d', strtotime($event["eventDate"])) : "") ?></td>
+            <td><?= htmlspecialchars($event['lastUpdated'] ?? '') ?></td>
 
             </tr>
         <?php endforeach; ?>

@@ -86,8 +86,8 @@ class quaterlymonitoring extends Controller
             exit();
         }
 
-        // Fetch ANC events
-        $ancData = $this->model->QMT_ANC_Events($programId);
+        // Fetch HTC events
+        $ancData = $this->model->QMT_HTC_Events($programId);
         $ancEvents = $ancData['events'] ?? [];
 
         // Fetch Stock events
