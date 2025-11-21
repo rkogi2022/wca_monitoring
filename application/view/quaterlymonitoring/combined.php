@@ -12,6 +12,24 @@
             <li class="breadcrumb-item active">QMT_Data</li>
         </ol>
 
+            <div class="d-flex justify-content-end mb-3 gap-2">
+            <form method="GET" class="d-flex align-items-center mb-3 gap-2">
+                <label for="fromDate" class="form-label mb-0">From:</label>
+                <input type="date" name="from" id="fromDate" class="form-control" style="width:160px"
+                    value="<?= htmlspecialchars($from ?? '') ?>">
+
+                <label for="toDate" class="form-label mb-0">To:</label>
+                <input type="date" name="to" id="toDate" class="form-control" style="width:160px"
+                    value="<?= htmlspecialchars($to ?? '') ?>">
+
+                <button type="submit" class="btn btn-primary">Search</button>
+
+                <?php if (!empty($from) || !empty($to)): ?>
+                    <a href="<?= URL ?>mmsadherence/index" class="btn btn-secondary">Reset</a>
+                <?php endif; ?>
+            </form>
+        </div>
+
         <div class="d-flex justify-content-end mb-3 gap-2">
            <button class="add-btn" style="background-color: #05545a; border-color: #05545a;"  onclick="openHeaderModal()"> Customize Headers & Download</button>
         </div>
@@ -21,7 +39,6 @@
                 <i class="fas fa-table me-1"></i> Sheet 1
             </div>
             <div class="card-body table-responsive">
-                <?php if (!empty($ancEvents)): ?>
                 <div class="card mb-4">
                     <div class="card-header">
                         <i class="fas fa-table me-1"></i> Event Data Elements
@@ -615,599 +632,12 @@
 
                                 </tr>
                             <tbody>
-                                <?php if (!empty($ancEvents)): ?>
-                                    <?php foreach ($ancEvents as $event): ?>
-                                        <tr>
-                                            <td><?= htmlspecialchars($event['createdBy'] ?? 'N/A') ?></td>
-                                            <td><?= htmlspecialchars($event['national'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['district'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['chiefdom'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['facility'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['eventDate'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['master_trainer_name'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['is_back_check_survey'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc_register_available'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['total_syphilis_pw_anc'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc_register_unavailable_explanation'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc_alternative_tool'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['htc_register_available'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['total_syphilis_pw_htc'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['htc_register_unavailable_explanation'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['htc_alternative_tool'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['syphilis_positive-pregnant_wom'] ?? '') ?></td>
 
-                                            <td><?= htmlspecialchars($event['fp_apr_total'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['fp_apr_test_y'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['fp_apr_test_n'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['fp_apr_test_mis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['fp_apr_res_p'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['fp_apr_res_n'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['fp_apr_res_mis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['fp_may_total'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['fp_may_test_y'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['fp_may_test_n'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['fp_may_test_mis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['fp_may_res_p'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['fp_may_res_n'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['fp_may_res_mis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['fp_jun_total'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['fp_jun_test_y'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['fp_jun_test_n'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['fp_jun_test_mis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['fp_jun_res_p'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['fp_jun_res_n'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['fp_jun_res_mis'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($event['anc_apr_1st'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc_apr_mis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc_apr_syph'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc_apr_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc_apr_syph_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc_may_1st'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc_may_mis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc_may_syph'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc_may_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc_may_syph_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc_jun_1st'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc_jun_mis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc_jun_syph'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc_jun_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc_jun_syph_bzp'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f1_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f1_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f1_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f1_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f1_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f1_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f1_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f1_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f1_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f1_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f1_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f1_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f2_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f2_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f2_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f2_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f2_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f2_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f2_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f2_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f2_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f2_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f2_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f2_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f3_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f3_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f3_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f3_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f3_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f3_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f3_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f3_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f3_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f3_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f3_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f3_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f3_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f4_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f4_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f4_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f4_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f4_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f4_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f4_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f4_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f4_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f4_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f4_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f4_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f5_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f5_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f5_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f5_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f5_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f5_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f5_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f5_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f5_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f5_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f5_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f5_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f6_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f6_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f6_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f6_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f6_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f6_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f6_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f6_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f6_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f6_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f6_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f6_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f7_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f7_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f7_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f7_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f7_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f7_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f7_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f7_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f7_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f7_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f7_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f7_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f8_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f8_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f8_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f8_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f8_test_date'] ?? '')?></td>
-                                            <td><?= htmlspecialchars($client['f8_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f8_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f8_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f8_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f8_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f8_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f8_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f9_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f9_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f9_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f9_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f9_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f9_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f9_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f9_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f9_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f9_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f9_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f9_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f10_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f10_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f10_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f10_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f10_test_date'] ?? '')?></td>
-                                            <td><?= htmlspecialchars($client['f10_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f10_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f10_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f10_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f10_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f10_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f10_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f11_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f11_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f11_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f11_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f11_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f11_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f11_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f11_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f11_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f11_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f11_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f11_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f12_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f12_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f12_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f12_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f12_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f12_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f12_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f12_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f12_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f12_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f12_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f12_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f13_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f13_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f13_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f13_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f13_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f13_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f13_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f13_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f13_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f13_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f13_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f13_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f14_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f14_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f14_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f14_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f14_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f14_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f14_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f14_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f14_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f14_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f14_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f14_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f15_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f15_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f15_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f15_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f15_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f15_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f15_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f15_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f15_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f15_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f15_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f15_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f16_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f16_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f16_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f16_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f16_test_date'] ?? '')?></td>
-                                            <td><?= htmlspecialchars($client['f16_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f16_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f16_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f16_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f16_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f16_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f16_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f17_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f17_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f17_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f17_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f17_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f17_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f17_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f17_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f17_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f17_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f17_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f17_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f18_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f18_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f18_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f18_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f18_test_date'] ?? '')?></td>
-                                            <td><?= htmlspecialchars($client['f18_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f18_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f18_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f18_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f18_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f18_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f18_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f19_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f19_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f19_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f19_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f19_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f19_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f19_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f19_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f19_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f19_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f19_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f19_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f20_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f20_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f20_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f20_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f20_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f20_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f20_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f20_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f20_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f20_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f20_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f20_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f21_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f21_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f21_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f21_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f21_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f21_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f21_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f21_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f21_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f21_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f21_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f21_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f22_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f22_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f22_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f22_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f22_test_date'] ?? '')?></td>
-                                            <td><?= htmlspecialchars($client['f22_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f22_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f22_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f22_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f22_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f22_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f22_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f23_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f23_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f23_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f23_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f23_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f23_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f23_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f23_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f23_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f23_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f23_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f23_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f24_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f24_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f24_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f24_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f24_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f24_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f24_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f24_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f24_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f24_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f24_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f24_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f25_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f25_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f25_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f25_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f25_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f25_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f25_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f25_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f25_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f25_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f25_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f25_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f26_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f26_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f26_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f26_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f26_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f26_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f26_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f26_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f26_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f26_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f26_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f26_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f27_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f27_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f27_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f27_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f27_test_date'] ?? '')?></td>
-                                            <td><?= htmlspecialchars($client['f27_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f27_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f27_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f27_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f27_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f27_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f27_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f28_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f28_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f28_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f28_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f28_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f28_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f28_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f28_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f28_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f28_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f28_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f28_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f29_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f29_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f29_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f29_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f29_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f29_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f29_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f29_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f29_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f29_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f29_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f29_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f30_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f30_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f30_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f30_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f30_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f30_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f30_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f30_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f30_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f30_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f30_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f30_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f31_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f31_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f31_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f31_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f31_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f31_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f31_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f31_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f31_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f31_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f31_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f31_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f32_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f32_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f32_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f32_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f32_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f32_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f32_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f32_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f32_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f32_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f32_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f32_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f33_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f33_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f33_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f33_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f33_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f33_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f33_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f33_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f33_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f33_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f33_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f33_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f34_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f34_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f34_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f34_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f34_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f34_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f34_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f34_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f34_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f34_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f34_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f34_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f35_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f35_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f35_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f35_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f35_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f35_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f35_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f35_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f35_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f35_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f35_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f35_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f36_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f36_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f36_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f36_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f36_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f36_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f36_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f36_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f36_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f36_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f36_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f36_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f37_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f37_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f37_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f37_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f37_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f37_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f37_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f37_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f37_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f37_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f37_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f37_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f38_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f38_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f38_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f38_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f38_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f38_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f38_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f38_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f38_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f38_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f38_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f38_notes'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($client['f39_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f39_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f39_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f39_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f39_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f39_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f39_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f39_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f39_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f39_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f39_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f39_notes'] ?? '') ?></td>
-                                            
-                                            <td><?= htmlspecialchars($client['f40_initials'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f40_reg_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f40_htc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f40_anc_positive'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f40_test_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f40_chart_traced'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f40_chart_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f40_discrepancy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f40_bzp_written'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f40_why_no_bzp'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f40_bzp_dosage'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($client['f40_notes'] ?? '') ?></td>
-
-                                        </tr>
-                                    <?php endforeach; ?>
-                                <?php else: ?>
-                                    <tr><td colspan="17" class="text-center">No events found.</td></tr>
-                                <?php endif; ?>
                             </tbody>
 
                         </table>
                     </div>
                 </div>
-                <?php else: ?>
-                    <div class="alert alert-info">No events found for this program.</div>
-                <?php endif; ?>
             </div>
         </div>
     </div>
@@ -1219,7 +649,6 @@
             </div>
             <div class="card-body table-responsive">
 
-                <?php if (!empty($stockEvents)): ?>
                 <div class="card mb-4">
                     <div class="card-header">
                         <i class="fas fa-table me-1"></i> Event Data Elements
@@ -1430,213 +859,10 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php if (!empty($stockEvents)): ?>
-                                    <?php foreach ($stockEvents as $event): ?>
-                                        <tr>
-                                            <td><?= htmlspecialchars($event['createdBy'] ?? 'N/A') ?></td>
-                                            <td><?= htmlspecialchars($event['national'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['district'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['chiefdom'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['facility'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['eventDate'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['master_trainer_name'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['is_back_check_survey'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($event['visited_stockroom'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['stock_explain_why_not'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['stock_hiv_syphilis_dual_test'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['stock_dual_test_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['stock_syphilis_rapid_test'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['stock_syphilis_test_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['stock_hiv_determine'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['stock_hiv_determine_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['stock_hiv_bioline'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['stock_hiv_bioline_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['stock_hiv_unigold'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['stock_hiv_unigold_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['stock_bzp_penicillin'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['stock_bzp_penicillin_expiry'] ?? '') ?></td>
-
-                                             <td><?= htmlspecialchars($event['lab_visited_lab'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['lab_explain_why_not'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['lab_hiv_syphilis_dual_test'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['lab_dual_test_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['lab_syphilis_rapid_test'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['lab_syphilis_test_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['lab_hiv_determine'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['lab_hiv_determine_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['lab_hiv_bioline'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['lab_hiv_bioline_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['lab_hiv_unigold'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['lab_hiv_unigold_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['lab_bzp_penicillin'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['lab_bzp_penicillin_expiry'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($event['visited_pharmacy'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['dis_explain_why_not'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['dis_hiv_syphilis_dual_test'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['dis_dual_test_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['dis_syphilis_rapid_test'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['dis_syphilis_test_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['dis_hiv_determine'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['dis_hiv_determine_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['dis_hiv_bioline'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['dis_hiv_bioline_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['dis_hiv_unigold'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['dis_hiv_unigold_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['dis_bzp_penicillin'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['dis_bzp_penicillin_expiry'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($event['visited_counselling_testing'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['couns_explain_why_not'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['couns_hiv_syphilis_dual_test'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['couns_dual_test_expiry'] ?? '') ?></td>                                
-                                            <td><?= htmlspecialchars($event['couns_syphilis_rapid_test'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['couns_syphilis_test_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['couns_hiv_determine'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['couns_hiv_determine_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['couns_hiv_bioline'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['couns_hiv_bioline_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['couns_hiv_unigold'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['couns_hiv_unigold_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['couns_bzp_penicillin'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['couns_bzp_penicillin_expiry'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($event['visited_injection_room'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['inj_explain_why_not'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['inj_hiv_syphilis_dual_test'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['inj_dual_test_expiry'] ?? '') ?></td>                                
-                                            <td><?= htmlspecialchars($event['inj_syphilis_rapid_test'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['inj_syphilis_test_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['inj_hiv_determine'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['inj_hiv_determine_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['inj_hiv_bioline'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['inj_hiv_bioline_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['inj_hiv_unigold'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['inj_hiv_unigold_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['inj_bzp_penicillin'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['inj_bzp_penicillin_expiry'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($event['visited_anc_room_1'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc1_explain_why_not'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc1_hiv_syphilis_dual_test'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc1_dual_test_expiry'] ?? '') ?></td>                                
-                                            <td><?= htmlspecialchars($event['anc1_syphilis_rapid_test'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc1_syphilis_test_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc1_hiv_determine'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc1_hiv_determine_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc1_hiv_bioline'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc1_hiv_bioline_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc1_hiv_unigold'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc1_hiv_unigold_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc1_bzp_penicillin'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc1_bzp_penicillin_expiry'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($event['visited_anc_room_2'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc2_explain_why_not'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc2_hiv_syphilis_dual_test'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc2_dual_test_expiry'] ?? '') ?></td>                                
-                                            <td><?= htmlspecialchars($event['anc2_syphilis_rapid_test'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc2_syphilis_test_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc2_hiv_determine'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc2_hiv_determine_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc2_hiv_bioline'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc2_hiv_bioline_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc2_hiv_unigold'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc2_hiv_unigold_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc2_bzp_penicillin'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc2_bzp_penicillin_expiry'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($event['visited_anc_room_3'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc3_explain_why_not'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc3_hiv_syphilis_dual_test'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc3_dual_test_expiry'] ?? '') ?></td>                                
-                                            <td><?= htmlspecialchars($event['anc3_syphilis_rapid_test'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc3_syphilis_test_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc3_hiv_determine'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc3_hiv_determine_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc3_hiv_bioline'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc3_hiv_bioline_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc3_hiv_unigold'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc3_hiv_unigold_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc3_bzp_penicillin'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc3_bzp_penicillin_expiry'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($event['visited_anc_room_4'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc4_explain_why_not'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc4_hiv_syphilis_dual_test'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc4_dual_test_expiry'] ?? '') ?></td>                                
-                                            <td><?= htmlspecialchars($event['anc4_syphilis_rapid_test'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc4_syphilis_test_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc4_hiv_determine'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc4_hiv_determine_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc4_hiv_bioline'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc4_hiv_bioline_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc4_hiv_unigold'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc4_hiv_unigold_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc4_bzp_penicillin'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['anc4_bzp_penicillin_expiry'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($event['please_specify_other_room'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['other_explain_why_not'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['other_hiv_syphilis_dual_test'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['other_dual_test_expiry'] ?? '') ?></td>                                
-                                            <td><?= htmlspecialchars($event['other_syphilis_rapid_test'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['other_syphilis_test_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['other_hiv_determine'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['other_hiv_determine_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['other_hiv_bioline'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['other_hiv_bioline_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['other_hiv_unigold'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['other_hiv_unigold_expiry'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['other_bzp_penicillin'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['other_bzp_penicillin_expiry'] ?? '') ?></td>
-
-                                            <td><?= htmlspecialchars($event['out_of_stock_dual_test'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['out_of_stock_syphilis_only'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['unable_to_test_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['syphilis_stockout_duration'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['unable_to_treat_syphilis'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['penicillin_stockout_duration'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['review_record_yes_no'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['explain_why_not'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['which_record_reviewed'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['other_record_specify'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['record_indicates_stockout'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['stockout_start_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['stockout_end_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['stockout_not_ended'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['second_stockout'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['unexpired_penicillin_found'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['new_stock_received_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['second_stockout_start_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['second_stockout_end_date'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['second_stockout_not_ended'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['review_written_record'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['client1_initials_regno'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['client1_facility_report'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['client2_initials_regno'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['client2_facility_report'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['client3_initials_regno'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['client3_facility_report'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['client4_initials_regno'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['client4_facility_report'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['client5_initials_regno'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['client5_facility_report'] ?? '') ?></td>
-                                            <td><?= htmlspecialchars($event['lastUpdated'] ?? '') ?></td>
-
-                                        </tr>
-                                    <?php endforeach; ?>
-                                <?php else: ?>
-                                    <tr><td colspan="17" class="text-center">No events found.</td></tr>
-                                <?php endif; ?>
                             </tbody>
                         </table>
                     </div>
                 </div>
-                <?php else: ?>
-                    <div class="alert alert-info">No events found for this program.</div>
-                <?php endif; ?>
             </div>
         </div>
     </div>
@@ -1678,9 +904,7 @@
                 
                 <!-- Modal Footer -->
                 <div class="modal-footer">
-                    <button type="submit" class="btn btn-success">
-                        <i class="bi bi-download"></i> Download Excel
-                    </button>
+                    <button type="button" class="btn btn-success" onclick="saveAndDownloadCombined(event)"><i class="bi bi-download">Download Excel</button>
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                         Cancel
                     </button>
@@ -1690,19 +914,358 @@
     </div>
 </div>
 
-
-
 <!-- Scripts -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/simple-datatables@latest" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
-<script>
-  // Customize these IDs if needed
-  const T1_ID = 'datatablesSimple1';
-  const T2_ID = 'datatablesSimple2';
+<!-- DataTables -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css">
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
 
-  // Your custom headers
+<script>
+    const htccolumns = [
+        { data: "createdBy" },
+        { data: "national" },
+        { data: "district" },
+        { data: "chiefdom" },
+        { data: "facility" },
+        { data: "eventDate" },
+        { data: "master_trainer_name" },
+        { data: "is_back_check_survey" },
+        { data: "anc_register_available" },
+        { data: "total_syphilis_pw_anc" },
+        { data: "anc_register_unavailable_explanation" },
+        { data: "anc_alternative_tool" },
+        { data: "htc_register_available" },
+        { data: "total_syphilis_pw_htc" },
+        { data: "htc_register_unavailable_explanation" },
+        { data: "htc_alternative_tool" },
+        { data: "syphilis_positive_pregnant_wom" },
+        { data: "fp_apr_total" },
+        { data: "fp_apr_test_y" },
+        { data: "fp_apr_test_n" },
+        { data: "fp_apr_test_mis" },
+        { data: "fp_apr_res_p" },
+        { data: "fp_apr_res_n" },
+        { data: "fp_apr_res_mis" },
+        { data: "fp_may_total" },
+        { data: "fp_may_test_y" },
+        { data: "fp_may_test_n" },
+        { data: "fp_may_test_mis" },
+        { data: "fp_may_res_p" },
+        { data: "fp_may_res_n" },
+        { data: "fp_may_res_mis" },
+        { data: "fp_jun_total" },
+        { data: "fp_jun_test_y" },
+        { data: "fp_jun_test_n" },
+        { data: "fp_jun_test_mis" },
+        { data: "fp_jun_res_p" },
+        { data: "fp_jun_res_n" },
+        { data: "fp_jun_res_mis" },
+
+        { data: "anc_apr_1st" },
+        { data: "anc_apr_mis" },
+        { data: "anc_apr_syph" },
+        { data: "anc_apr_bzp" },
+        { data: "anc_apr_syph_bzp" },
+
+        { data: "anc_may_1st" },
+        { data: "anc_may_mis" },
+        { data: "anc_may_syph" },
+        { data: "anc_may_bzp" },
+        { data: "anc_may_syph_bzp" },
+
+        { data: "anc_jun_1st" },
+        { data: "anc_jun_mis" },
+        { data: "anc_jun_syph" },
+        { data: "anc_jun_bzp" },
+        { data: "anc_jun_syph_bzp" },
+
+        // ---------------- CLIENT FIELDS ----------------
+        { data: "f1_initials" },
+        { data: "f1_reg_no" },
+        { data: "f1_htc_positive" },
+        { data: "f1_anc_positive" },
+        { data: "f1_test_date" },
+        { data: "f1_chart_traced" },
+        { data: "f1_chart_syphilis" },
+        { data: "f1_discrepancy" },
+        { data: "f1_bzp_written" },
+        { data: "f1_why_no_bzp" },
+        { data: "f1_bzp_dosage" },
+        { data: "f1_notes" },
+
+        { data: "f2_initials" },
+        { data: "f2_reg_no" },
+        { data: "f2_htc_positive" },
+        { data: "f2_anc_positive" },
+        { data: "f2_test_date" },
+        { data: "f2_chart_traced" },
+        { data: "f2_chart_syphilis" },
+        { data: "f2_discrepancy" },
+        { data: "f2_bzp_written" },
+        { data: "f2_why_no_bzp" },
+        { data: "f2_bzp_dosage" },
+        { data: "f2_notes" },
+
+        { data: "f3_initials" },
+        { data: "f3_reg_no" },
+        { data: "f3_htc_positive" },
+        { data: "f3_anc_positive" },
+        { data: "f3_test_date" },
+        { data: "f3_chart_traced" },
+        { data: "f3_chart_syphilis" },
+        { data: "f3_discrepancy" },
+        { data: "f3_bzp_written" },
+        { data: "f3_why_no_bzp" },
+        { data: "f3_bzp_dosage" },
+        { data: "f3_notes" },
+
+        { data: "f4_initials" },
+        { data: "f4_reg_no" },
+        { data: "f4_htc_positive" },
+        { data: "f4_anc_positive" },
+        { data: "f4_test_date" },
+        { data: "f4_chart_traced" },
+        { data: "f4_chart_syphilis" },
+        { data: "f4_discrepancy" },
+        { data: "f4_bzp_written" },
+        { data: "f4_why_no_bzp" },
+        { data: "f4_bzp_dosage" },
+        { data: "f4_notes" },
+
+        { data: "f5_initials" },
+        { data: "f5_reg_no" },
+        { data: "f5_htc_positive" },
+        { data: "f5_anc_positive" },
+        { data: "f5_test_date" },
+        { data: "f5_chart_traced" },
+        { data: "f5_chart_syphilis" },
+        { data: "f5_discrepancy" },
+        { data: "f5_bzp_written" },
+        { data: "f5_why_no_bzp" },
+        { data: "f5_bzp_dosage" },
+        { data: "f5_notes" },
+
+        { data: "f6_initials" },
+        { data: "f6_reg_no" },
+        { data: "f6_htc_positive" },
+        { data: "f6_anc_positive" },
+        { data: "f6_test_date" },
+        { data: "f6_chart_traced" },
+        { data: "f6_chart_syphilis" },
+        { data: "f6_discrepancy" },
+        { data: "f6_bzp_written" },
+        { data: "f6_why_no_bzp" },
+        { data: "f6_bzp_dosage" },
+        { data: "f6_notes" },
+
+        { data: "f7_initials" },
+        { data: "f7_reg_no" },
+        { data: "f7_htc_positive" },
+        { data: "f7_anc_positive" },
+        { data: "f7_test_date" },
+        { data: "f7_chart_traced" },
+        { data: "f7_chart_syphilis" },
+        { data: "f7_discrepancy" },
+        { data: "f7_bzp_written" },
+        { data: "f7_why_no_bzp" },
+        { data: "f7_bzp_dosage" },
+        { data: "f7_notes" },
+
+        { data: "f8_initials" },
+        { data: "f8_reg_no" },
+        { data: "f8_htc_positive" },
+        { data: "f8_anc_positive" },
+        { data: "f8_test_date" },
+        { data: "f8_chart_traced" },
+        { data: "f8_chart_syphilis" },
+        { data: "f8_discrepancy" },
+        { data: "f8_bzp_written" },
+        { data: "f8_why_no_bzp" },
+        { data: "f8_bzp_dosage" },
+        { data: "f8_notes" },
+
+        { data: "f9_initials" },
+        { data: "f9_reg_no" },
+        { data: "f9_htc_positive" },
+        { data: "f9_anc_positive" },
+        { data: "f9_test_date" },
+        { data: "f9_chart_traced" },
+        { data: "f9_chart_syphilis" },
+        { data: "f9_discrepancy" },
+        { data: "f9_bzp_written" },
+        { data: "f9_why_no_bzp" },
+        { data: "f9_bzp_dosage" },
+        { data: "f9_notes" },
+
+        { data: "f10_initials" },
+        { data: "f10_reg_no" },
+        { data: "f10_htc_positive" },
+        { data: "f10_anc_positive" },
+        { data: "f10_test_date" },
+        { data: "f10_chart_traced" },
+        { data: "f10_chart_syphilis" },
+        { data: "f10_discrepancy" },
+        { data: "f10_bzp_written" },
+        { data: "f10_why_no_bzp" },
+        { data: "f10_bzp_dosage" },
+        { data: "f10_notes" },
+
+        // ----------- F11 to F20 -----------
+        ...Array.from({ length: 30 }, (_, i) => i + 11).flatMap(n => ([
+            { data: `f${n}_initials` },
+            { data: `f${n}_reg_no` },
+            { data: `f${n}_htc_positive` },
+            { data: `f${n}_anc_positive` },
+            { data: `f${n}_test_date` },
+            { data: `f${n}_chart_traced` },
+            { data: `f${n}_chart_syphilis` },
+            { data: `f${n}_discrepancy` },
+            { data: `f${n}_bzp_written` },
+            { data: `f${n}_why_no_bzp` },
+            { data: `f${n}_bzp_dosage` },
+            { data: `f${n}_notes` },
+        ]))
+    ];
+
+    const stockcolumns = [
+        { data: "createdBy" },
+        { data: "national" },
+        { data: "district" },
+        { data: "chiefdom" },
+        { data: "facility" },
+        { data: "eventDate" },
+        { data: "master_trainer_name" },
+        { data: "is_back_check_survey" },
+
+        { data: "visited_stockroom" },
+        { data: "stock_explain_why_not" },
+        { data: "stock_hiv_syphilis_dual_test" },
+        { data: "stock_dual_test_expiry" },
+        { data: "stock_syphilis_rapid_test" },
+        { data: "stock_syphilis_test_expiry" },
+        { data: "stock_hiv_determine" },
+        { data: "stock_hiv_determine_expiry" },
+        { data: "stock_hiv_bioline" },
+        { data: "stock_hiv_bioline_expiry" },
+        { data: "stock_hiv_unigold" },
+        { data: "stock_hiv_unigold_expiry" },
+        { data: "stock_bzp_penicillin" },
+        { data: "stock_bzp_penicillin_expiry" },
+
+        { data: "lab_visited_lab" },
+        { data: "lab_explain_why_not" },
+        { data: "lab_hiv_syphilis_dual_test" },
+        { data: "lab_dual_test_expiry" },
+        { data: "lab_syphilis_rapid_test" },
+        { data: "lab_syphilis_test_expiry" },
+        { data: "lab_hiv_determine" },
+        { data: "lab_hiv_determine_expiry" },
+        { data: "lab_hiv_bioline" },
+        { data: "lab_hiv_bioline_expiry" },
+        { data: "lab_hiv_unigold" },
+        { data: "lab_hiv_unigold_expiry" },
+        { data: "lab_bzp_penicillin" },
+        { data: "lab_bzp_penicillin_expiry" },
+
+        { data: "visited_pharmacy" },
+        { data: "dis_explain_why_not" },
+        { data: "dis_hiv_syphilis_dual_test" },
+        { data: "dis_dual_test_expiry" },
+        { data: "dis_syphilis_rapid_test" },
+        { data: "dis_syphilis_test_expiry" },
+        { data: "dis_hiv_determine" },
+        { data: "dis_hiv_determine_expiry" },
+        { data: "dis_hiv_bioline" },
+        { data: "dis_hiv_bioline_expiry" },
+        { data: "dis_hiv_unigold" },
+        { data: "dis_hiv_unigold_expiry" },
+        { data: "dis_bzp_penicillin" },
+        { data: "dis_bzp_penicillin_expiry" },
+
+        { data: "visited_counselling_testing" },
+        { data: "couns_explain_why_not" },
+        { data: "couns_hiv_syphilis_dual_test" },
+        { data: "couns_dual_test_expiry" },
+        { data: "couns_syphilis_rapid_test" },
+        { data: "couns_syphilis_test_expiry" },
+        { data: "couns_hiv_determine" },
+        { data: "couns_hiv_determine_expiry" },
+        { data: "couns_hiv_bioline" },
+        { data: "couns_hiv_bioline_expiry" },
+        { data: "couns_hiv_unigold" },
+        { data: "couns_hiv_unigold_expiry" },
+        { data: "couns_bzp_penicillin" },
+        { data: "couns_bzp_penicillin_expiry" },
+
+        { data: "visited_injection_room" },
+        { data: "inj_explain_why_not" },
+        { data: "inj_hiv_syphilis_dual_test" },
+        { data: "inj_dual_test_expiry" },
+        { data: "inj_syphilis_rapid_test" },
+        { data: "inj_syphilis_test_expiry" },
+        { data: "inj_hiv_determine" },
+        { data: "inj_hiv_determine_expiry" },
+        { data: "inj_hiv_bioline" },
+        { data: "inj_hiv_bioline_expiry" },
+        { data: "inj_hiv_unigold" },
+        { data: "inj_hiv_unigold_expiry" },
+        { data: "inj_bzp_penicillin" },
+        { data: "inj_bzp_penicillin_expiry" },
+
+        { data: "lastUpdated" }
+    ];
+
+    const htcdataTable = $('#datatablesSimple1').DataTable({
+        processing: true,
+        serverSide: true,
+        scrollX: true,
+        pageLength: 25,
+        lengthMenu: [25, 50, 100, 500],
+        ajax: {
+            url: '<?= URL ?>quaterlymonitoring/ajaxHTCEvents',
+            type: 'POST',
+            data: function(d) {
+                return {
+                    draw: d.draw,
+                    start: d.start,
+                    length: d.length,
+                    search: d.search.value,
+                    from: $('#fromMonth').val(),  // send month filter
+                    to: $('#toMonth').val()       // send month filter
+                };
+            }
+        },
+        columns: htccolumns,
+        order: [[0, 'asc']]
+    });
+    const stockdataTable = $('#datatablesSimple2').DataTable({
+        processing: true,
+        serverSide: true,
+        scrollX: true,
+        pageLength: 25,
+        lengthMenu: [25, 50, 100, 500],
+        ajax: {
+            url: '<?= URL ?>quaterlymonitoring/ajaxStockEvents',
+            type: 'POST',
+            data: function(d) {
+                return {
+                    draw: d.draw,
+                    start: d.start,
+                    length: d.length,
+                    search: d.search.value,
+                    from: $('#fromMonth').val(),  // send month filter
+                    to: $('#toMonth').val()       // send month filter
+                };
+            }
+        },
+        columns: stockcolumns,
+        order: [[0, 'asc']]
+    });
+
+
     const customHeadersT1 = [
 
         "qm001_creator",
@@ -2479,71 +2042,91 @@
 
     ];
 
-  // Hold a snapshot of *all* data before pagination manipulates the DOM
-  let rawDataT1 = [];
-  let rawDataT2 = [];
+    function openHeaderModal() {
+        const sheet1Container = document.getElementById('headerInputsSheet1');
+        const sheet2Container = document.getElementById('headerInputsSheet2');
 
-  window.addEventListener('DOMContentLoaded', () => {
-    const table1El = document.getElementById(T1_ID);
-    const table2El = document.getElementById(T2_ID);
+        // Clear previous inputs
+        sheet1Container.innerHTML = '';
+        sheet2Container.innerHTML = '';
 
-    if (!table1El || !table2El) return;
+        // Sheet 1
+        const table1Headers = customHeadersT1?.length 
+            ? customHeadersT1 
+            : Array.from(document.querySelectorAll('#datatablesSimple1 thead th'))
+                .map(th => th.textContent.trim());
 
-    // Extract table rows into arrays
-    rawDataT1 = Array.from(table1El.querySelectorAll('tbody tr')).map(row =>
-        Array.from(row.querySelectorAll('td')).map(td => td.textContent.trim())
-    );
-    rawDataT2 = Array.from(table2El.querySelectorAll('tbody tr')).map(row =>
-        Array.from(row.querySelectorAll('td')).map(td => td.textContent.trim())
-    );
+        table1Headers.forEach((header, i) => {
+            sheet1Container.innerHTML += `
+                <div class="col-md-4 mb-2">
+                    <label class="form-label">${header}</label>
+                    <input type="text" class="form-control" value="${header}" data-index="${i}">
+                </div>`;
+        });
 
-    // Optional: Initialize DataTables if needed
-    if (window.simpleDatatables) {
-      new simpleDatatables.DataTable(table1El, { searchable: true, fixedHeight: true, perPage: 10 });
-      new simpleDatatables.DataTable(table2El, { searchable: true, fixedHeight: true, perPage: 10 });
+        // Sheet 2
+        const table2Headers = customHeadersT2?.length 
+            ? customHeadersT2 
+            : Array.from(document.querySelectorAll('#datatablesSimple2 thead th'))
+                .map(th => th.textContent.trim());
+
+        table2Headers.forEach((header, i) => {
+            sheet2Container.innerHTML += `
+                <div class="col-md-4 mb-2">
+                    <label class="form-label">${header}</label>
+                    <input type="text" class="form-control" value="${header}" data-index="${i}">
+                </div>`;
+        });
+
+        // Show modal
+        const modal = new bootstrap.Modal(document.getElementById('headerModal'));
+        modal.show();
     }
-  });
 
-  function openHeaderModal() {
-    const sheet1Container = document.getElementById('headerInputsSheet1');
-    const sheet2Container = document.getElementById('headerInputsSheet2');
+    function saveAndDownloadCombined(event) {
+        event.preventDefault();
 
-    sheet1Container.innerHTML = '';
-    customHeadersT1.forEach((header, i) => {
-      sheet1Container.innerHTML += `
-        <div class="col-md-4 mb-2">
-          <label class="form-label">${header}</label>
-          <input type="text" class="form-control" value="${header}" data-index="${i}">
-        </div>`;
-    });
+        // Optional: get custom headers for each sheet
+        const htcHeaders = Array.from(document.querySelectorAll('#headerInputsSheet1 input'))
+                                .map(input => input.value.trim());
+        const stockHeaders = Array.from(document.querySelectorAll('#headerInputsSheet2 input'))
+                                .map(input => input.value.trim());
 
-    sheet2Container.innerHTML = '';
-    customHeadersT2.forEach((header, i) => {
-      sheet2Container.innerHTML += `
-        <div class="col-md-4 mb-2">
-          <label class="form-label">${header}</label>
-          <input type="text" class="form-control" value="${header}" data-index="${i}">
-        </div>`;
-    });
+        $.ajax({
+            url: '<?= URL ?>quaterlymonitoring/downloadCombinedEvents',
+            type: 'GET',
+            data: {
+                from: $('#fromDate').val(),
+                to: $('#toDate').val()
+            },
+            success: function(response) {
+                const htcData = response.htc || [];
+                const stockData = response.stock || [];
 
-    const modalEl = document.getElementById('headerModal');
-    const modal = new bootstrap.Modal(modalEl);
-    modal.show();
-  }
+                // Prepare HTC sheet
+                const htcArray = htcData.map(row => Object.values(row));
+                if (htcHeaders.length) htcArray.unshift(htcHeaders);
 
-  function saveAndDownload() {
-    // Read updated headers
-    const sheet1Headers = Array.from(document.querySelectorAll('#headerInputsSheet1 input')).map(input => input.value.trim() || '');
-    const sheet2Headers = Array.from(document.querySelectorAll('#headerInputsSheet2 input')).map(input => input.value.trim() || '');
+                // Prepare Stock sheet
+                const stockArray = stockData.map(row => Object.values(row));
+                if (stockHeaders.length) stockArray.unshift(stockHeaders);
 
-    // Build workbook
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([sheet1Headers, ...rawDataT1]), "Sheet 1");
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([sheet2Headers, ...rawDataT2]), "Sheet 2");
+                const wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(htcArray), "HTC Events");
+                XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(stockArray), "Stock Events");
 
-    XLSX.writeFile(wb, "Quarterly_Monitoring_Tool.xlsx");
+                XLSX.writeFile(wb, "QMT_HTC_Stock_Events.xlsx");
 
-    // Close modal
-    bootstrap.Modal.getInstance(document.getElementById('headerModal')).hide();
-  }
+                // Close modal
+                const modal = bootstrap.Modal.getInstance(document.getElementById('headerModal'));
+                modal.hide();
+            },
+            error: function(err) {
+                console.error("Download failed", err);
+                alert("Failed to fetch data for download.");
+            }
+        });
+    }
+
+
 </script>

@@ -34,7 +34,7 @@ class Controller
 
         // generate a database connection, using the PDO connector
         // @see http://net.tutsplus.com/tutorials/php/why-you-should-be-using-phps-pdo-for-database-access/
-        $this->db = new PDO('mysql:host=localhost;dbname=mini;charset=utf8', 'root', '');
+        $this->db = new PDO('mysql:host=localhost;dbname=wca_monitoring;charset=utf8', 'root', '');
 
     }
 

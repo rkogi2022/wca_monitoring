@@ -1,3 +1,7 @@
+<?php
+$from = $_GET['from'] ?? '';
+$to   = $_GET['to'] ?? '';
+?>
 <!-- CSS Files -->
 <link rel="stylesheet" href="<?php echo URL; ?>css/tables.css">
 <link rel="stylesheet" href="<?php echo URL; ?>css/style.css">
@@ -13,6 +17,24 @@
         </ol>
 
         <div class="d-flex justify-content-end mb-3 gap-2">
+            <form method="GET" class="d-flex align-items-center mb-3 gap-2">
+                <label for="fromDate" class="form-label mb-0">From:</label>
+                <input type="date" name="from" id="fromDate" class="form-control" style="width:160px"
+                    value="<?= htmlspecialchars($from ?? '') ?>">
+
+                <label for="toDate" class="form-label mb-0">To:</label>
+                <input type="date" name="to" id="toDate" class="form-control" style="width:160px"
+                    value="<?= htmlspecialchars($to ?? '') ?>">
+
+                <button type="submit" class="btn btn-primary">Search</button>
+
+                <?php if (!empty($from) || !empty($to)): ?>
+                    <a href="<?= URL ?>mmsadherence/index" class="btn btn-secondary">Reset</a>
+                <?php endif; ?>
+            </form>
+        </div>
+        
+        <div class="d-flex justify-content-end mb-3 gap-2">
             <button class="add-btn" style="background-color: #05545a; border-color: #05545a;" onclick="openHeaderModal()">Customize Headers & Download</button>
         </div>
 
@@ -27,7 +49,6 @@
                     <div class="alert alert-danger"><?= htmlspecialchars($_GET['error']); ?></div>
                 <?php endif; ?>
 
-                <?php if (!empty($clients)): ?>
                     <table id="datatablesSimple" class="table table-bordered table-striped">
                         <thead>
                             <tr>
@@ -41,24 +62,9 @@
                                 <th>GPS record of the location of the facility</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <?php foreach ($clients as $client): ?>
-                                <tr>
-                                    <td><?= htmlspecialchars($client['org_unit_name'] ?? '') ?></td>
-                                    <td><?= htmlspecialchars($client['last_updated'] ?? '') ?></td>
-                                    <td><?= htmlspecialchars($client['visit_date'] ?? '') ?></td>
-                                    <td><?= htmlspecialchars($client['mrn'] ?? '') ?></td>
-                                    <td><?= htmlspecialchars($client['patient_type'] ?? '') ?></td>
-                                    <td><?= htmlspecialchars($client['first_name'] ?? '') ?></td>
-                                    <td><?= htmlspecialchars($client['last_name'] ?? '') ?></td>
-                                    <td><?= htmlspecialchars($client['gps_location'] ?? '') ?></td>
-                                </tr>
-                            <?php endforeach; ?>
-                        </tbody>
+                        <tbody></tbody>
                     </table>
-                <?php else: ?>
-                    <div class="alert alert-info">No events found for this program.</div>
-                <?php endif; ?>
+
             </div>
         </div>
     </div>
@@ -77,7 +83,8 @@
                     <!-- dynamically generated inputs -->
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" class="btn btn-success">Download Excel</button>
+                    <button type="button" class="btn btn-success" onclick="saveAndDownload(event)">Download Excel</button>
+                    
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
                 </div>
             </form>
@@ -86,12 +93,56 @@
 </div>
 
 <!-- Scripts -->
+<!-- DataTables CSS -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+<!-- jQuery (required by DataTables) -->
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<!-- DataTables JS -->
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+<!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/simple-datatables@latest" crossorigin="anonymous"></script>
+<!-- XLSX for export -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
 
 <script>
     const table = document.getElementById('datatablesSimple');
+
+    const columns =[
+            { data: "org_unit_name" },
+            { data: "last_updated" },
+            { data: "visit_date" },
+            { data: "mrn" },
+            { data: "patient_type" },
+            { data: "first_name" },
+            { data: "last_name" },
+            { data: "gps_location" }
+        ]
+    const dataTable = $('#datatablesSimple').DataTable({
+        processing: true,
+        serverSide: true,
+        scrollX: true,
+        pageLength: 25,
+        lengthMenu: [25, 50, 100, 500],
+        ajax: {
+            url: "<?= URL ?>vsw/fetch_vsw_paginated",
+            type: 'POST',
+            data: function(d) {
+                return {
+                    draw: d.draw,
+                    start: d.start,
+                    length: d.length,
+                    search: d.search.value,
+                    from: $('#fromMonth').val(),  // send month filter
+                    to: $('#toMonth').val()       // send month filter
+                };
+            }
+        },
+        columns: columns,
+        order: [[0, 'asc']]
+    });
+
 
     //  Dummy predefined variable names
     const customHeaders = [
@@ -105,25 +156,18 @@
         "GPS Location"
     ];
 
-    window.addEventListener('DOMContentLoaded', () => {
-        if (table) {
-            new simpleDatatables.DataTable(table);
-        }
-    });
-
     function openHeaderModal() {
         const modalBody = document.getElementById('headerInputs');
         modalBody.innerHTML = '';
 
-        const ths = table.querySelectorAll('thead th');
-
-        ths.forEach((th, index) => {
-            const headerText = th.textContent.trim();
+        $('#datatablesSimple thead th').each(function(index) {
+            const labelText = $(this).text().trim() || '';
+            const fieldValue = customHeaders[index] || labelText;
 
             modalBody.innerHTML += `
                 <div class="mb-3">
-                    <label class="form-label">${headerText}</label>
-                    <input type="text" class="form-control" value="${headerText}" data-index="${index}">
+                    <label class="form-label">${labelText}</label>
+                    <input type="text" class="form-control" value="${fieldValue}" data-index="${index}">
                 </div>
             `;
         });
@@ -132,23 +176,54 @@
         modal.show();
     }
 
+    function saveAndDownload(event) 
+    {
+        event.preventDefault();
 
-    function saveAndDownload() {
-        const inputs = document.querySelectorAll('#headerInputs input');
-        const newHeaders = Array.from(inputs).map(input => input.value.trim());
+        // Collect custom headers from the modal
+        const newHeaders = Array.from(document.querySelectorAll('#headerInputs input'))
+                                .map(input => input.value.trim());
 
-        // Clone the table to avoid altering the visible one
-        const tempTable = table.cloneNode(true);
-        const ths = tempTable.querySelectorAll('thead th');
+        // Get date filters
+        const fromDate = $('#fromDate').val(); // e.g., "2025-10-01"
+        const toDate   = $('#toDate').val();   // e.g., "2025-10-31"
 
-        newHeaders.forEach((newHeader, i) => {
-            if (ths[i]) ths[i].innerText = newHeader;
+        $.ajax({
+            url: '<?= URL ?>vsw/downloadVswTrackedEntities', // new endpoint
+            type: 'GET',
+            data: {
+                from: fromDate,
+                to: toDate
+            },
+            success: function(response) {
+                const data = response.data || [];
+
+                if (!data.length) {
+                    alert("No data available for the selected period.");
+                    return;
+                }
+
+                // Map data according to your DataTable columns
+                const arrayData = data.map(row => columns.map(col => row[col.data] ?? ''));
+
+                // Prepend custom headers
+                arrayData.unshift(newHeaders);
+
+                // Generate Excel file
+                const ws = XLSX.utils.aoa_to_sheet(arrayData);
+                const wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, ws, "VSW_Household_Survey");
+                XLSX.writeFile(wb, "VSW_Household_Survey.xlsx");
+
+                // Close header modal
+                const modal = bootstrap.Modal.getInstance(document.getElementById('headerModal'));
+                modal.hide();
+            },
+            error: function(err) {
+                console.error("Download failed", err);
+                alert("Failed to fetch data for download.");
+            }
         });
-
-        const wb = XLSX.utils.table_to_book(tempTable, { sheet: "Event Data" });
-        XLSX.writeFile(wb, "VSW_data_enrollments.xlsx");
-
-        const modal = bootstrap.Modal.getInstance(document.getElementById('headerModal'));
-        modal.hide();
     }
+
 </script>

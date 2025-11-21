@@ -1,9 +1,17 @@
+<?php
+ini_set('display_errors', 0);
+ini_set('log_errors', 1);
+?>
+<?php
+$from = $_GET['from'] ?? '';
+$to   = $_GET['to'] ?? '';
+?>
+
 <!-- CSS Files -->
 <link rel="stylesheet" href="<?php echo URL; ?>css/tables.css">
 <link rel="stylesheet" href="<?php echo URL; ?>css/style.css">
 <link href="https://cdn.jsdelivr.net/npm/simple-datatables@latest/dist/style.css" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-<!-- <pre><?php print_r($events); ?></pre> -->
 
 <main>
     <div class="container-fluid px-4">
@@ -12,7 +20,23 @@
             <li class="breadcrumb-item"><a href="<?php echo URL; ?>home">Home</a></li>
             <li class="breadcrumb-item active">MMS Data</li>
         </ol>
+        <div class="d-flex justify-content-end mb-3 gap-2">
+            <form method="GET" class="d-flex align-items-center mb-3 gap-2">
+                <label for="fromDate" class="form-label mb-0">From:</label>
+                <input type="date" name="from" id="fromDate" class="form-control" style="width:160px"
+                    value="<?= htmlspecialchars($from ?? '') ?>">
 
+                <label for="toDate" class="form-label mb-0">To:</label>
+                <input type="date" name="to" id="toDate" class="form-control" style="width:160px"
+                    value="<?= htmlspecialchars($to ?? '') ?>">
+
+                <button type="submit" class="btn btn-primary">Search</button>
+
+                <?php if (!empty($from) || !empty($to)): ?>
+                    <a href="<?= URL ?>mmsadherence/index" class="btn btn-secondary">Reset</a>
+                <?php endif; ?>
+            </form>
+        </div>
         <div class="d-flex justify-content-end mb-3 gap-2">
             <button class="add-btn" style="background-color: #05545a; border-color: #05545a;" onclick="openHeaderModal()">Customize Headers & Download</button>
         </div>
@@ -24,8 +48,8 @@
   </div>
   <div id="loading" style="display:none;">Loading...</div>
   <div class="card-body table-responsive">
-    <?php if (!empty($events)): ?>
-      <table id="datatablesSimple" class="table table-bordered table-striped">
+
+      <table id="datatablesSimple" class="table table-striped table-bordered" style="width:100%">
         <thead>
         <tr>
             <th>National</th>
@@ -49,7 +73,7 @@
             <th>14a.Haematology: hemoglobin Levels [Hb] (g/dL)</th>
             <th>14a.i. Hemoglobin level [Hb] value (g/dL)</th>
             <th>14a. Haematology: Packed cell volume [PCV] (%)</th>
-            <th>14a.i. Packed cell volume [PCV] value (%)-</th>
+            <th>14a.i. Packed cell volume [PCV] value (%)- </th>
             <th>14a.ii Anemia status</th>
             <th>14a.iii Referred out</th>
             <th>14b.i MMS: Consumption Verification Method (PC, SR, BW)</th>
@@ -68,7 +92,7 @@
             <th>15b. Age of Pregnancy (weeks)</th>
             <th>16a. Haematology: hemoglobin Levels [Hb] (g/dL)</th>
             <th>16a.i. Hemoglobin level [Hb] value (g/dL)</th>
-            <th>16a. Haematology: Packed cell volume [PCV] (%)-/th>
+            <th>16a. Haematology: Packed cell volume [PCV] (%)- </th>
             <th>16a.i. Packed cell volume [PCV] value (%)</th>
             <th>16a.ii Anemia status</th>
             <th>16a.iii Referred out</th>
@@ -96,7 +120,7 @@
             <th>17b. Age of Pregnancy (weeks)</th>
             <th>16a. Haematology: hemoglobin Levels [Hb] (g/dL)</th>
             <th>18a.i. Hemoglobin level [Hb] value (g/dL)</th>
-            <th>18a. Haematology: Packed cell volume [PCV] (%)-/th>
+            <th>18a. Haematology: Packed cell volume [PCV] (%)- </th>
             <th>18a.i. Packed cell volume [PCV] value (%)</th>
             <th>18a.ii Anemia status</th>
             <th>18a.iii Referred out</th>
@@ -124,7 +148,7 @@
             <th>20b. Age of Pregnancy (weeks)</th>
             <th>21a. Haematology: hemoglobin Levels [Hb] (g/dL)</th>
             <th>21a.i. Hemoglobin level [Hb] value (g/dL)</th>
-            <th>21a. Haematology: Packed cell volume [PCV] (%)-/th>
+            <th>21a. Haematology: Packed cell volume [PCV] (%)- </th>
             <th>21a.i. Packed cell volume [PCV] value (%)</th>
             <th>21a.ii Anemia status</th>
             <th>21a.iii Referred out</th>
@@ -152,7 +176,7 @@
             <th>22b. Age of Pregnancy (weeks)</th>
             <th>23a. Haematology: hemoglobin Levels [Hb] (g/dL)</th>
             <th>23a.i. Hemoglobin level [Hb] value (g/dL)</th>
-            <th>23a. Haematology: Packed cell volume [PCV] (%)-/th>
+            <th>23a. Haematology: Packed cell volume [PCV] (%)- </th>
             <th>23a.i. Packed cell volume [PCV] value (%)</th>
             <th>23a.ii Anemia status</th>
             <th>23a.iii Referred out</th>
@@ -180,7 +204,7 @@
             <th>24b. Age of Pregnancy (weeks)</th>
             <th>25a. Haematology: hemoglobin Levels [Hb] (g/dL)</th>
             <th>25a.i. Hemoglobin level [Hb] value (g/dL)</th>
-            <th>25a. Haematology: Packed cell volume [PCV] (%)-/th>
+            <th>25a. Haematology: Packed cell volume [PCV] (%)- </th>
             <th>25a.i. Packed cell volume [PCV] value (%)</th>
             <th>25a.ii Anemia status</th>
             <th>25a.iii Referred out</th>
@@ -208,7 +232,7 @@
             <th>26b. Age of Pregnancy (weeks)</th>
             <th>27a. Haematology: hemoglobin Levels [Hb] (g/dL)</th>
             <th>27a.i. Hemoglobin level [Hb] value (g/dL)</th>
-            <th>27a. Haematology: Packed cell volume [PCV] (%)-/th>
+            <th>27a. Haematology: Packed cell volume [PCV] (%)- </th>
             <th>27a.i. Packed cell volume [PCV] value (%)</th>
             <th>27a.ii Anemia status</th>
             <th>27a.iii Referred out</th>
@@ -236,7 +260,7 @@
             <th>28b. Age of Pregnancy (weeks)</th>
             <th>29a. Haematology: hemoglobin Levels [Hb] (g/dL)</th>
             <th>29a.i. Hemoglobin level [Hb] value (g/dL)</th>
-            <th>29a. Haematology: Packed cell volume [PCV] (%)-/th>
+            <th>29a. Haematology: Packed cell volume [PCV] (%)- </th>
             <th>29a.i. Packed cell volume [PCV] value (%)</th>
             <th>29a.ii Anemia status</th>
             <th>29a.iii Referred out</th>
@@ -263,229 +287,7 @@
         </tr>      
         </thead>
         <tbody>
-        <?php foreach ($events as $event): ?>
-        <tr>
-            <td><?= htmlspecialchars($event["national"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["state"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["lga"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["ward"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["facility"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["mms_registration_number"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["anemia_cohort"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["client_name"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["client_card_number"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["phone_number"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["age_years"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["antenatal_attendance"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["antenatal_visits_to_date"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit1_date"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit1_age_of_pregnancy_weeks"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit1_hb_tested"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit1_hb_value"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit1_pcv_tested"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit1_pcv_value"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit1_anemia_status"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit1_referred_out"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit1_mms_verification_method"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit1_ifa_verification_method"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit1_mms_distributed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit1_mms_quantity"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit1_ifa_distributed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit1_ifa_quantity"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit1_iron_distributed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit1_iron_quantity"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit1_folic_acid_distributed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit1_folic_acid_quantity"] ?? "") ?></td>
 
-            <td><?= htmlspecialchars($event["visit2_date"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit2_age_of_pregnancy_weeks"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit2_hb_tested"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit2_hb_value"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit2_pcv_tested"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit2_pcv_value"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit2_anemia_status"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit2_referred_out"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit2_mms_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit2_mms_quantity_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit2_ifa_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit2_ifa_quantity_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit2_iron_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit2_iron_quantity_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit2_folic_acid_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit2_folic_acid_quantity_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit2_mms_verification_method"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit2_ifa_verification_method"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit2_mms_distributed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit2_mms_quantity"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit2_ifa_distributed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit2_ifa_quantity"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit2_iron_distributed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit2_iron_quantity"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit2_folic_acid_distributed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit2_folic_acid_quantity"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit3_date"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit3_age_of_pregnancy_weeks"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit3_hb_tested"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit3_hb_value"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit3_pcv_tested"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit3_pcv_value"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit3_anemia_status"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit3_referred_out"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit3_mms_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit3_mms_quantity_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit3_ifa_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit3_ifa_quantity_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit3_iron_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit3_iron_quantity_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit3_folic_acid_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit3_folic_acid_quantity_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit3_mms_verification_method"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit3_ifa_verification_method"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit3_mms_distributed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit3_mms_quantity"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit3_ifa_distributed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit3_ifa_quantity"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit3_iron_distributed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit3_iron_quantity"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit3_folic_acid_distributed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit3_folic_acid_quantity"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit4_date"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit4_age_of_pregnancy_weeks"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit4_hb_tested"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit4_hb_value"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit4_pcv_tested"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit4_pcv_value"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit4_anemia_status"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit4_referred_out"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit4_mms_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit4_mms_quantity_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit4_ifa_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit4_ifa_quantity_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit4_iron_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit4_iron_quantity_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit4_folic_acid_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit4_folic_acid_quantity_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit4_mms_verification_method"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit4_ifa_verification_method"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit4_mms_distributed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit4_mms_quantity"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit4_ifa_distributed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit4_ifa_quantity"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit4_iron_distributed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit4_iron_quantity"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit4_folic_acid_distributed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit4_folic_acid_quantity"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit5_date"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit5_age_of_pregnancy_weeks"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit5_hb_tested"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit5_hb_value"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit5_pcv_tested"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit5_pcv_value"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit5_anemia_status"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit5_referred_out"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit5_mms_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit5_mms_quantity_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit5_ifa_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit5_ifa_quantity_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit5_iron_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit5_iron_quantity_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit5_folic_acid_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit5_folic_acid_quantity_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit5_mms_verification_method"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit5_ifa_verification_method"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit5_mms_distributed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit5_mms_quantity"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit5_ifa_distributed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit5_ifa_quantity"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit5_iron_distributed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit5_iron_quantity"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit5_folic_acid_distributed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit5_folic_acid_quantity"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit6_date"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit6_age_of_pregnancy_weeks"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit6_hb_tested"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit6_hb_value"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit6_pcv_tested"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit6_pcv_value"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit6_anemia_status"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit6_referred_out"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit6_mms_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit6_mms_quantity_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit6_ifa_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit6_ifa_quantity_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit6_iron_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit6_iron_quantity_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit6_folic_acid_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit6_folic_acid_quantity_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit6_mms_verification_method"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit6_ifa_verification_method"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit6_mms_distributed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit6_mms_quantity"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit6_ifa_distributed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit6_ifa_quantity"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit6_iron_distributed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit6_iron_quantity"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit6_folic_acid_distributed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit6_folic_acid_quantity"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit7_date"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit7_age_of_pregnancy_weeks"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit7_hb_tested"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit7_hb_value"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit7_pcv_tested"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit7_pcv_value"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit7_anemia_status"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit7_referred_out"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit7_mms_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit7_mms_quantity_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit7_ifa_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit7_ifa_quantity_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit7_iron_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit7_iron_quantity_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit7_folic_acid_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit7_folic_acid_quantity_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit7_mms_verification_method"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit7_ifa_verification_method"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit7_mms_distributed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit7_mms_quantity"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit7_ifa_distributed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit7_ifa_quantity"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit7_iron_distributed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit7_iron_quantity"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit7_folic_acid_distributed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit7_folic_acid_quantity"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit8_date"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit8_age_of_pregnancy_weeks"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit8_hb_tested"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit8_hb_value"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit8_pcv_tested"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit8_pcv_value"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit8_anemia_status"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit8_referred_out"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit8_mms_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit8_mms_quantity_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit8_ifa_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit8_ifa_quantity_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit8_iron_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit8_iron_quantity_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit8_folic_acid_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit8_folic_acid_quantity_consumed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit8_mms_verification_method"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit8_ifa_verification_method"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit8_mms_distributed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit8_mms_quantity"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit8_ifa_distributed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit8_ifa_quantity"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit8_iron_distributed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit8_iron_quantity"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit8_folic_acid_distributed"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event["visit8_folic_acid_quantity"] ?? "") ?></td>
-            <td><?= htmlspecialchars($event['lastUpdated'] ?? '') ?></td>
-        </tr>
-
-        <?php endforeach; ?>
-    <?php else: ?>
-      <div class="alert alert-info">No MMS adherence records found.</div>
-    <?php endif; ?>
     </tbody>
     </table>
   </div>
@@ -506,7 +308,7 @@
                     <!-- dynamically generated inputs -->
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" class="btn btn-success">Download Excel</button>
+                    <button type="button" class="btn btn-success" onclick="saveAndDownload(event)">Download Excel</button>
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
                 </div>
             </form>
@@ -515,15 +317,277 @@
 </div>
 
 <!-- Scripts -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/simple-datatables@latest" crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<!-- DataTables -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css">
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
 
 <script>
-    const table = document.getElementById('datatablesSimple');
+    const columns = [
+        // ---------------- ORGUNIT ----------------
+        { data: 'national' },
+        { data: 'state' },
+        { data: 'lga' },
+        { data: 'ward' },
+        { data: 'facility' },
+        // ---------------- GENERAL ----------------
+        { data: 'mms_registration_number' },
+        { data: 'anemia_cohort' },
+        { data: 'client_name' },
+        { data: 'client_card_number' },
+        { data: 'phone_number' },
+        { data: 'age_years' },
+        { data: 'antenatal_attendance' },
+        { data: 'antenatal_visits_to_date' },
 
-    //  Dummy predefined variable names
+        // ---------------- VISIT 1 ----------------
+        { data: 'visit1_date' },
+        { data: 'visit1_age_of_pregnancy_weeks' },
+        { data: 'visit1_hb_tested' },
+        { data: 'visit1_hb_value' },
+        { data: 'visit1_pcv_tested' },
+        { data: 'visit1_pcv_value' },
+        { data: 'visit1_anemia_status' },
+        { data: 'visit1_referred_out' },
+        { data: 'visit1_mms_verification_method' },
+        { data: 'visit1_ifa_verification_method' },
+        { data: 'visit1_mms_distributed' },
+        { data: 'visit1_mms_quantity' },
+        { data: 'visit1_ifa_distributed' },
+        { data: 'visit1_ifa_quantity' },
+        { data: 'visit1_iron_distributed' },
+        { data: 'visit1_iron_quantity' },
+        { data: 'visit1_folic_acid_distributed' },
+        { data: 'visit1_folic_acid_quantity' },
+
+        // ---------------- VISIT 2 ----------------
+        { data: 'visit2_date' },
+        { data: 'visit2_age_of_pregnancy_weeks' },
+        { data: 'visit2_hb_tested' },
+        { data: 'visit2_hb_value' },
+        { data: 'visit2_pcv_tested' },
+        { data: 'visit2_pcv_value' },
+        { data: 'visit2_anemia_status' },
+        { data: 'visit2_referred_out' },
+        { data: 'visit2_mms_consumed' },
+        { data: 'visit2_mms_quantity_consumed' },
+        { data: 'visit2_ifa_consumed' },
+        { data: 'visit2_ifa_quantity_consumed' },
+        { data: 'visit2_iron_consumed' },
+        { data: 'visit2_iron_quantity_consumed' },
+        { data: 'visit2_folic_acid_consumed' },
+        { data: 'visit2_folic_acid_quantity_consumed' },
+        { data: 'visit2_mms_verification_method' },
+        { data: 'visit2_ifa_verification_method' },
+        { data: 'visit2_mms_distributed' },
+        { data: 'visit2_mms_quantity' },
+        { data: 'visit2_ifa_distributed' },
+        { data: 'visit2_ifa_quantity' },
+        { data: 'visit2_iron_distributed' },
+        { data: 'visit2_iron_quantity' },
+        { data: 'visit2_folic_acid_distributed' },
+        { data: 'visit2_folic_acid_quantity' },
+
+        // ---------------- VISIT 3 ----------------
+        { data: 'visit3_date' },
+        { data: 'visit3_age_of_pregnancy_weeks' },
+        { data: 'visit3_hb_tested' },
+        { data: 'visit3_hb_value' },
+        { data: 'visit3_pcv_tested' },
+        { data: 'visit3_pcv_value' },
+        { data: 'visit3_anemia_status' },
+        { data: 'visit3_referred_out' },
+        { data: 'visit3_mms_consumed' },
+        { data: 'visit3_mms_quantity_consumed' },
+        { data: 'visit3_ifa_consumed' },
+        { data: 'visit3_ifa_quantity_consumed' },
+        { data: 'visit3_iron_consumed' },
+        { data: 'visit3_iron_quantity_consumed' },
+        { data: 'visit3_folic_acid_consumed' },
+        { data: 'visit3_folic_acid_quantity_consumed' },
+        { data: 'visit3_mms_verification_method' },
+        { data: 'visit3_ifa_verification_method' },
+        { data: 'visit3_mms_distributed' },
+        { data: 'visit3_mms_quantity' },
+        { data: 'visit3_ifa_distributed' },
+        { data: 'visit3_ifa_quantity' },
+        { data: 'visit3_iron_distributed' },
+        { data: 'visit3_iron_quantity' },
+        { data: 'visit3_folic_acid_distributed' },
+        { data: 'visit3_folic_acid_quantity' },
+
+        // ---------------- VISIT 4 ----------------
+        { data: 'visit4_date' },
+        { data: 'visit4_age_of_pregnancy_weeks' },
+        { data: 'visit4_hb_tested' },
+        { data: 'visit4_hb_value' },
+        { data: 'visit4_pcv_tested' },
+        { data: 'visit4_pcv_value' },
+        { data: 'visit4_anemia_status' },
+        { data: 'visit4_referred_out' },
+        { data: 'visit4_mms_consumed' },
+        { data: 'visit4_mms_quantity_consumed' },
+        { data: 'visit4_ifa_consumed' },
+        { data: 'visit4_ifa_quantity_consumed' },
+        { data: 'visit4_iron_consumed' },
+        { data: 'visit4_iron_quantity_consumed' },
+        { data: 'visit4_folic_acid_consumed' },
+        { data: 'visit4_folic_acid_quantity_consumed' },
+        { data: 'visit4_mms_verification_method' },
+        { data: 'visit4_ifa_verification_method' },
+        { data: 'visit4_mms_distributed' },
+        { data: 'visit4_mms_quantity' },
+        { data: 'visit4_ifa_distributed' },
+        { data: 'visit4_ifa_quantity' },
+        { data: 'visit4_iron_distributed' },
+        { data: 'visit4_iron_quantity' },
+        { data: 'visit4_folic_acid_distributed' },
+        { data: 'visit4_folic_acid_quantity' },
+
+        // ---------------- VISIT 5 ----------------
+        { data: 'visit5_date' },
+        { data: 'visit5_age_of_pregnancy_weeks' },
+        { data: 'visit5_hb_tested' },
+        { data: 'visit5_hb_value' },
+        { data: 'visit5_pcv_tested' },
+        { data: 'visit5_pcv_value' },
+        { data: 'visit5_anemia_status' },
+        { data: 'visit5_referred_out' },
+        { data: 'visit5_mms_consumed' },
+        { data: 'visit5_mms_quantity_consumed' },
+        { data: 'visit5_ifa_consumed' },
+        { data: 'visit5_ifa_quantity_consumed' },
+        { data: 'visit5_iron_consumed' },
+        { data: 'visit5_iron_quantity_consumed' },
+        { data: 'visit5_folic_acid_consumed' },
+        { data: 'visit5_folic_acid_quantity_consumed' },
+        { data: 'visit5_mms_verification_method' },
+        { data: 'visit5_ifa_verification_method' },
+        { data: 'visit5_mms_distributed' },
+        { data: 'visit5_mms_quantity' },
+        { data: 'visit5_ifa_distributed' },
+        { data: 'visit5_ifa_quantity' },
+        { data: 'visit5_iron_distributed' },
+        { data: 'visit5_iron_quantity' },
+        { data: 'visit5_folic_acid_distributed' },
+        { data: 'visit5_folic_acid_quantity' },
+
+        // ---------------- VISIT 6 ----------------
+        { data: 'visit6_date' },
+        { data: 'visit6_age_of_pregnancy_weeks' },
+        { data: 'visit6_hb_tested' },
+        { data: 'visit6_hb_value' },
+        { data: 'visit6_pcv_tested' },
+        { data: 'visit6_pcv_value' },
+        { data: 'visit6_anemia_status' },
+        { data: 'visit6_referred_out' },
+        { data: 'visit6_mms_consumed' },
+        { data: 'visit6_mms_quantity_consumed' },
+        { data: 'visit6_ifa_consumed' },
+        { data: 'visit6_ifa_quantity_consumed' },
+        { data: 'visit6_iron_consumed' },
+        { data: 'visit6_iron_quantity_consumed' },
+        { data: 'visit6_folic_acid_consumed' },
+        { data: 'visit6_folic_acid_quantity_consumed' },
+        { data: 'visit6_mms_verification_method' },
+        { data: 'visit6_ifa_verification_method' },
+        { data: 'visit6_mms_distributed' },
+        { data: 'visit6_mms_quantity' },
+        { data: 'visit6_ifa_distributed' },
+        { data: 'visit6_ifa_quantity' },
+        { data: 'visit6_iron_distributed' },
+        { data: 'visit6_iron_quantity' },
+        { data: 'visit6_folic_acid_distributed' },
+        { data: 'visit6_folic_acid_quantity' },
+
+        // ---------------- VISIT 7 ----------------
+        { data: 'visit7_date' },
+        { data: 'visit7_age_of_pregnancy_weeks' },
+        { data: 'visit7_hb_tested' },
+        { data: 'visit7_hb_value' },
+        { data: 'visit7_pcv_tested' },
+        { data: 'visit7_pcv_value' },
+        { data: 'visit7_anemia_status' },
+        { data: 'visit7_referred_out' },
+        { data: 'visit7_mms_consumed' },
+        { data: 'visit7_mms_quantity_consumed' },
+        { data: 'visit7_ifa_consumed' },
+        { data: 'visit7_ifa_quantity_consumed' },
+        { data: 'visit7_iron_consumed' },
+        { data: 'visit7_iron_quantity_consumed' },
+        { data: 'visit7_folic_acid_consumed' },
+        { data: 'visit7_folic_acid_quantity_consumed' },
+        { data: 'visit7_mms_verification_method' },
+        { data: 'visit7_ifa_verification_method' },
+        { data: 'visit7_mms_distributed' },
+        { data: 'visit7_mms_quantity' },
+        { data: 'visit7_ifa_distributed' },
+        { data: 'visit7_ifa_quantity' },
+        { data: 'visit7_iron_distributed' },
+        { data: 'visit7_iron_quantity' },
+        { data: 'visit7_folic_acid_distributed' },
+        { data: 'visit7_folic_acid_quantity' },
+
+        // ---------------- VISIT 8 ----------------
+        { data: 'visit8_date' },
+        { data: 'visit8_age_of_pregnancy_weeks' },
+        { data: 'visit8_hb_tested' },
+        { data: 'visit8_hb_value' },
+        { data: 'visit8_pcv_tested' },
+        { data: 'visit8_pcv_value' },
+        { data: 'visit8_anemia_status' },
+        { data: 'visit8_referred_out' },
+        { data: 'visit8_mms_consumed' },
+        { data: 'visit8_mms_quantity_consumed' },
+        { data: 'visit8_ifa_consumed' },
+        { data: 'visit8_ifa_quantity_consumed' },
+        { data: 'visit8_iron_consumed' },
+        { data: 'visit8_iron_quantity_consumed' },
+        { data: 'visit8_folic_acid_consumed' },
+        { data: 'visit8_folic_acid_quantity_consumed' },
+        { data: 'visit8_mms_verification_method' },
+        { data: 'visit8_ifa_verification_method' },
+        { data: 'visit8_mms_distributed' },
+        { data: 'visit8_mms_quantity' },
+        { data: 'visit8_ifa_distributed' },
+        { data: 'visit8_ifa_quantity' },
+        { data: 'visit8_iron_distributed' },
+        { data: 'visit8_iron_quantity' },
+        { data: 'visit8_folic_acid_distributed' },
+        { data: 'visit8_folic_acid_quantity' },
+
+        // ---------------- AUDIT ----------------
+        { data: 'lastUpdated' }
+    ];
+
+    const dataTable = $('#datatablesSimple').DataTable({
+        processing: true,
+        serverSide: true,
+        scrollX: true,
+        pageLength: 25,
+        lengthMenu: [25, 50, 100, 500],
+        ajax: {
+            url: '<?= URL ?>mmsadherence/ajaxMmsEvents',
+            type: 'POST',
+            data: function(d) {
+                return {
+                    draw: d.draw,
+                    start: d.start,
+                    length: d.length,
+                    search: d.search.value,
+                    from: $('#fromMonth').val(),  // send month filter
+                    to: $('#toMonth').val()       // send month filter
+                };
+            }
+        },
+        columns: columns,
+        order: [[0, 'asc']]
+    });
+
+
     const customHeaders = [
             "National", 
             "State", 
@@ -742,21 +806,13 @@
 
     ];
 
-    window.addEventListener('DOMContentLoaded', () => {
-        if (table) {
-            new simpleDatatables.DataTable(table);
-        }
-    });
-
     function openHeaderModal() {
         const modalBody = document.getElementById('headerInputs');
         modalBody.innerHTML = '';
 
-        const ths = table.querySelectorAll('thead th');
-
-        ths.forEach((th, index) => {
-            const labelText = th.textContent?.trim() || '';
-            const fieldValue = typeof customHeaders[index] !== "undefined" ? customHeaders[index] : labelText;
+        $('#datatablesSimple thead th').each(function(index) {
+            const labelText = $(this).text().trim() || '';
+            const fieldValue = customHeaders[index] || labelText;
 
             modalBody.innerHTML += `
                 <div class="mb-3">
@@ -770,27 +826,44 @@
         modal.show();
     }
 
-    function saveAndDownload() {
-        const inputs = document.querySelectorAll('#headerInputs input');
-        const newHeaders = Array.from(inputs).map(input => input.value.trim());
+    function saveAndDownload(event) {
+        event.preventDefault();
 
-        // Get rows from tbody
-        const rows = Array.from(table.querySelectorAll('tbody tr'));
-        const data = rows.map(row =>
-            Array.from(row.querySelectorAll('td')).map(td => td.textContent.trim())
-        );
+        const newHeaders = Array.from(document.querySelectorAll('#headerInputs input'))
+                                .map(input => input.value.trim());
 
-        // Prepend headers
-        data.unshift(newHeaders);
+        $.ajax({
+            url: '<?= URL ?>mmsadherence/downloadMmsEvents', // dedicated endpoint
+            type: 'GET',
+            data: {
+                from: $('#fromDate').val(), // e.g., "2025-10-01"
+                to: $('#toDate').val() 
+            },
+            success: function(response) {
+                const data = response.data || [];
 
-        // Convert to worksheet and save
-        const ws = XLSX.utils.aoa_to_sheet(data);
-        const wb = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(wb, ws, "Event Data");
-        XLSX.writeFile(wb, "MMS_PW_Adherence.xlsx");
+                const arrayData = data.map(row => columns.map(col => row[col.data] ?? ''));
 
-        // Close modal
-        const modal = bootstrap.Modal.getInstance(document.getElementById('headerModal'));
-        modal.hide();
+                // Prepend headers
+                arrayData.unshift(newHeaders);
+
+                const ws = XLSX.utils.aoa_to_sheet(arrayData);
+                const wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, ws, "Event Data");
+                XLSX.writeFile(wb, "MMS_PW_Adherence.xlsx");
+
+                // Close modal
+                const modal = bootstrap.Modal.getInstance(document.getElementById('headerModal'));
+                modal.hide();
+            },
+            error: function(err) {
+                console.error("Download failed", err);
+                alert("Failed to fetch data for download.");
+            }
+        });
     }
+
+
 </script>
+
+
