@@ -41,9 +41,11 @@ COLLATE utf8mb4_unicode_ci;
 
 -- mms adherence table
 DROP TABLE IF EXISTS `mms_events`;
-CREATE TABLE mms_events (
+CREATE TABLE `mms_events` (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    event_id VARCHAR(100),
+
+    -- 🔑 DHIS2 Event UID (must be unique)
+    event_id VARCHAR(100) NOT NULL,
     eventDate DATE,
 
     -- ---------------- GENERAL ----------------
@@ -272,7 +274,7 @@ CREATE TABLE mms_events (
     visit8_folic_acid_distributed VARCHAR(10),
     visit8_folic_acid_quantity INT,
 
-    -- ---------------- ORGUNIT ----------------
+    -- ---------------- ORG UNIT ----------------
     national VARCHAR(150),
     state VARCHAR(150),
     lga VARCHAR(150),
@@ -280,7 +282,10 @@ CREATE TABLE mms_events (
     facility VARCHAR(150),
 
     -- ---------------- AUDIT ----------------
-    lastUpdated DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    lastUpdated DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+    -- 🔑 UNIQUE CONSTRAINT
+    UNIQUE KEY uniq_event_id (event_id)
 )
 ENGINE=InnoDB
 ROW_FORMAT=DYNAMIC
@@ -289,215 +294,33 @@ DEFAULT CHARSET=utf8mb4;
 
 -- mms site supervision table
 DROP TABLE IF EXISTS `mms_site_sup_events`;
-
 CREATE TABLE `mms_site_sup_events` (
-    `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    `event_id` VARCHAR(64) NOT NULL UNIQUE,
-    `eventDate` VARCHAR(255),
-    `lastUpdated` VARCHAR(255),
-    `createdBy` VARCHAR(255),
-    `facility` VARCHAR(255),
+  `id` INT(10) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `event_id` VARCHAR(64) NOT NULL,
+  `eventDate` VARCHAR(255) DEFAULT NULL,
+  `lastUpdated` VARCHAR(255) DEFAULT NULL,
+  `createdBy` VARCHAR(255) DEFAULT NULL,
+  `facility` VARCHAR(255) DEFAULT NULL,
 
-    `start_time` TEXT,
-    `end_time` TEXT,
-    `anc_staff_available` TEXT,
-    `reporting_period` TEXT,
-    `mms_training_last_year` TEXT,
+  -- Optional scalar fields for quick access/search
+  `start_time` TEXT DEFAULT NULL,
+  `end_time` TEXT DEFAULT NULL,
+  `reporting_period` TEXT DEFAULT NULL,
+  `anc_staff_available` TEXT DEFAULT NULL,
+  `mms_training_last_year` TEXT DEFAULT NULL,
 
-    `benefits_r1` TEXT,
-    `benefits_elab_r1` TEXT,
-    `side_effects_r1` TEXT,
-    `side_effects_comment_r1` TEXT,
-    `mms_dosage_r1` TEXT,
-    `mms_dosage_comment_r1` TEXT,
-    `anemia_visits_r1` TEXT,
-    `anemia_visits_elab_r1` TEXT,
-    `treatment_mild_r1` TEXT,
-    `treatment_severe_r1` TEXT,
-    `benefits_r2` TEXT,
-    `benefits_elab_r2` TEXT,
-    `side_effects_r2` TEXT,
-    `side_effects_comment_r2` TEXT,
-    `mms_dosage_r2` TEXT,
-    `mms_dosage_comment_r2` TEXT,
-    `anemia_visits_r2` TEXT,
-    `anemia_visits_elab_r2` TEXT,
-    `treatment_mild_r2` TEXT,
-    `treatment_severe_r2` TEXT,
+  -- Unified JSON column
+  `event_data` JSON DEFAULT NULL,  
 
-    `new_anc_pct_register` TEXT,
-    `new_anc_count_ifa` TEXT,
-    `new_anc_count_anc` TEXT,
-    `anc_pct_tested_anemia` TEXT,
-    `anc_count_tested_anemia` TEXT,
-    `anc_count_ifa_register` TEXT,
-    `anc_pct_received_mms_any` TEXT,
-    `anc_count_received_mms_any` TEXT,
-    `anc_pct_received_mms_full` TEXT,
-    `anc_count_received_mms_full` TEXT,
-    `anc_count_mild_moderate_anemia` TEXT,
-    `anc_pct_anemia_mms_iron` TEXT,
-    `anc_count_anemia_mms_iron` TEXT,
-    `repeat_pct_bw_verified` TEXT,
-    `repeat_count_bw_verified` TEXT,
-    `repeat_count_visits` TEXT,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `event_id_unique` (`event_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
-    `pw1_mms` TEXT, `pw1_recent` TEXT, `pw1_second` TEXT, `pw1_days` TEXT,
-    `pw2_mms` TEXT, `pw2_recent` TEXT, `pw2_second` TEXT, `pw2_days` TEXT,
-    `pw3_mms` TEXT, `pw3_recent` TEXT, `pw3_second` TEXT, `pw3_days` TEXT,
-    `pw4_mms` TEXT, `pw4_recent` TEXT, `pw4_second` TEXT, `pw4_days` TEXT,
-    `pw5_mms` TEXT, `pw5_recent` TEXT, `pw5_second` TEXT, `pw5_days` TEXT,
-    `pw6_mms` TEXT, `pw6_recent` TEXT, `pw6_second` TEXT, `pw6_days` TEXT,
-    `pw7_mms` TEXT, `pw7_recent` TEXT, `pw7_second` TEXT, `pw7_days` TEXT,
-    `pw8_mms` TEXT, `pw8_recent` TEXT, `pw8_second` TEXT, `pw8_days` TEXT,
-    `pw9_mms` TEXT, `pw9_recent` TEXT, `pw9_second` TEXT, `pw9_days` TEXT,
-    `pw10_mms` TEXT, `pw10_recent` TEXT, `pw10_second` TEXT, `pw10_days` TEXT,
-    `total_mms` TEXT,
 
-    `is_facility_using_ifas_mms_register` TEXT,
-    `are_staff_capturing_mms_data` TEXT,
-    `observed_data_recording_errors` TEXT,
-    `observed_data_recording_errors_elaborate` TEXT,
-    `pregnant_women_forgot_bottles` TEXT,
-    `bottle_weighing_too_time_consuming` TEXT,
-    `other_specify_3_4c` TEXT,
-    `other_specify_3_4ci` TEXT,
-    `does_not_know_3_4d` TEXT,
 
-    `low_or_no_mms_supply_4_1a` TEXT,
-    `staff_did_not_know_recommendation_4_1b` TEXT,
-    `refusals_by_pregnant_women_4_1c` TEXT,
-    `ifa_not_priority_for_staff_4_1d` TEXT,
-    `others_specify_4_1e` TEXT,
-    `others_specify_4_1ei` TEXT,
-    `low_or_no_mms_supply_4_2a` TEXT,
-    `staff_did_not_know_recommendation_4_2b` TEXT,
-    `refusals_by_pregnant_women_4_2c` TEXT,
-    `mms_not_priority_for_staff_4_2d` TEXT,
-    `other_specify_4_2e` TEXT,
-    `other_specify_4_2ei` TEXT,
-
-    `facility_using_correct_hb_thresholds_5_1a` TEXT,
-    `facility_using_correct_pcv_thresholds_5_1b` TEXT,
-    `incorrect_thresholds_5_1c` TEXT,
-    `staff_not_testing_anemia_first_contact_5_2a` TEXT,
-    `no_equipment_to_test_anemia_5_2b` TEXT,
-    `symptom_screening_only_5_2c` TEXT,
-    `testing_but_not_recording_5_2d` TEXT,
-    `other_specify_5_2e` TEXT,
-    `other_specify_5_2ei` TEXT,
-    `low_or_no_mms_supply_5_4a` TEXT,
-    `low_or_no_iron_supply_5_4b` TEXT,
-    `staff_did_not_know_recommendation_5_4c` TEXT,
-    `other_specify_5_4f` TEXT,
-    `other_specify_5_4fi` TEXT,
-
-    `mms_flip_chart_in_use_6_1` TEXT,
-    `one_on_one_counseling_first_visit_6_2` TEXT,
-    `group_counseling_includes_mms_6_3` TEXT,
-    `mms_benefits_6_4a` TEXT,
-    `mms_side_effects_6_4b` TEXT,
-    `mms_dosing_schedule_6_4c` TEXT,
-    `importance_of_mms_adherence_6_4d` TEXT,
-    `none_of_the_topics_covered_6_4e` TEXT,
-
-    `bin_card_for_mms_stock_7_1` TEXT,
-    `mms_in_stock_7_2` TEXT,
-    `mms_expiration_date_7_3b` TEXT,
-    `mms_bottles_in_stock_7_3a` TEXT,
-    `mms_one_month_supply_7_4a` TEXT,
-    `mms_one_month_supply_no_reason_7_4b` TEXT,
-    `no_iron_tablets_7_5c` TEXT,
-    `yes_iron_tablets_7_5a` TEXT,
-    `iron_or_ifa_in_stock_7_6` TEXT,
-    `iron_or_ifa_one_month_supply_7_7` TEXT,
-    `iron_or_ifa_one_month_supply_no_reason_7_7a` TEXT,
-    `mms_stockout_count_last_3_months_7_8a` TEXT,
-    `mms_stockout_cause_7_8b` TEXT,
-    `iron_stockout_count_last_3_months_7_9a` TEXT,
-    `iron_stockout_cause_7_9b` TEXT,
-
-    `section1_respondent1_overall_score` TEXT,
-    `section1_respondent2_overall_score` TEXT,
-    `section1_overall_score` TEXT,
-    `section2_overall_score` TEXT,
-    `section3_overall_score` TEXT,
-    `section4_overall_score` TEXT,
-    `section5_overall_score` TEXT,
-    `section6_overall_score` TEXT,
-    `section7_overall_score` TEXT,
-    `other_concerns_challenges_successes_8_1` TEXT,
-    `clear_image_of_action_plan` TEXT,
-
-    `section9_1_health_care_worker_knowledge` TEXT,
-    `section9_1a_score` TEXT,
-    `section9_1b_description` TEXT,
-    `section9_1c_solution` TEXT,
-    `section9_1d_responsible` TEXT,
-    `section9_1e_resolved` TEXT,
-
-    `section9_2_data_checks` TEXT,
-    `section9_2a_score` TEXT,
-    `section9_2b_description` TEXT,
-    `section9_2c_solution` TEXT,
-    `section9_2d_responsible` TEXT,
-    `section9_2e_resolved` TEXT,
-
-    `section9_3_recording_reporting` TEXT,
-    `section9_3a_score` TEXT,
-    `section9_3b_description` TEXT,
-    `section9_3c_solution` TEXT,
-    `section9_3d_responsible` TEXT,
-    `section9_3e_resolved` TEXT,
-
-    `section9_4_distribution_practices` TEXT,
-    `section9_4a_score` TEXT,
-    `section9_4b_description` TEXT,
-    `section9_4c_solution` TEXT,
-    `section9_4d_responsible` TEXT,
-    `section9_4e_resolved` TEXT,
-
-    `section9_5_anemia_testing_management` TEXT,
-    `section9_5a_score` TEXT,
-    `section9_5b_description` TEXT,
-    `section9_5c_solution` TEXT,
-    `section9_5d_responsible` TEXT,
-    `section9_5e_resolved` TEXT,
-
-    `section9_6_counseling` TEXT,
-    `section9_6a_score` TEXT,
-    `section9_6b_description` TEXT,
-    `section9_6c_solution` TEXT,
-    `section9_6d_responsible` TEXT,
-    `section9_6e_resolved` TEXT,
-
-    `section9_7_stock_management` TEXT,
-    `section9_7a_score` TEXT,
-    `section9_7b_description` TEXT,
-    `section9_7c_solution` TEXT,
-    `section9_7d_responsible` TEXT,
-    `section9_7e_resolved` TEXT,
-
-    `section9_8_other` TEXT,
-    `section9_8a_score` TEXT,
-    `section9_8b_description` TEXT,
-    `section9_8c_solution` TEXT,
-    `section9_8d_responsible` TEXT,
-    `section9_8e_resolved` TEXT,
-
-    `section9_9_adherence_pregnant_women` TEXT,
-    `section9_9a_score` TEXT,
-    `section9_9b_description` TEXT,
-    `section9_9c_solution` TEXT,
-    `section9_9d_responsible` TEXT,
-    `section9_9e_resolved` TEXT
-)
-ENGINE=InnoDB
-ROW_FORMAT=DYNAMIC
-DEFAULT CHARSET=utf8mb4
-COLLATE=utf8mb4_unicode_ci;
 
 -- quatery monitoring tool table - htc and anc records
+DROP TABLE IF EXISTS `qmt_anc_htc`;
     CREATE TABLE qmt_anc_htc (
         id INT AUTO_INCREMENT PRIMARY KEY,
         event_id VARCHAR(50) NOT NULL UNIQUE,
@@ -838,7 +661,12 @@ COLLATE=utf8mb4_unicode_ci;
         f20_why_no_bzp TEXT,
         f20_bzp_dosage VARCHAR(50),
         f20_notes TEXT
-    );
+    )
+    ENGINE=InnoDB
+    ROW_FORMAT=DYNAMIC
+    DEFAULT CHARSET=utf8mb4
+    COLLATE=utf8mb4_unicode_ci;
+
 
     ALTER TABLE qmt_anc_htc
     -- f21
@@ -1145,6 +973,77 @@ COLLATE=utf8mb4_unicode_ci;
     MODIFY f40_discrepancy VARCHAR(1000);
 
 
+--json table
+DROP TABLE IF EXISTS `qmt_anc_htc`;
+CREATE TABLE `qmt_anc_htc` (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    event_id VARCHAR(50) NOT NULL UNIQUE,
+    eventDate DATE,
+    lastUpdated DATE,
+    createdBy VARCHAR(255),
+    national VARCHAR(255),
+    district VARCHAR(255),
+    chiefdom VARCHAR(255),
+    facility VARCHAR(255),
+
+    master_trainer_name VARCHAR(255),
+    is_back_check_survey VARCHAR(50),
+    anc_register_available VARCHAR(50),
+    total_syphilis_pw_anc INT,
+    anc_register_unavailable_explanation TEXT,
+    anc_alternative_tool VARCHAR(255),
+    htc_register_available VARCHAR(50),
+    total_syphilis_pw_htc INT,
+    htc_register_unavailable_explanation TEXT,
+    htc_alternative_tool VARCHAR(255),
+    syphilis_positive_pregnant_wom TEXT,
+
+    fp_apr_total INT,
+    fp_apr_test_y INT,
+    fp_apr_test_n INT,
+    fp_apr_test_mis INT,
+    fp_apr_res_p INT,
+    fp_apr_res_n INT,
+    fp_apr_res_mis INT,
+    fp_may_total INT,
+    fp_may_test_y INT,
+    fp_may_test_n INT,
+    fp_may_test_mis INT,
+    fp_may_res_p INT,
+    fp_may_res_n INT,
+    fp_may_res_mis INT,
+    fp_jun_total INT,
+    fp_jun_test_y INT,
+    fp_jun_test_n INT,
+    fp_jun_test_mis INT,
+    fp_jun_res_p INT,
+    fp_jun_res_n INT,
+    fp_jun_res_mis INT,
+
+    anc_apr_1st INT,
+    anc_apr_mis INT,
+    anc_apr_syph INT,
+    anc_apr_bzp INT,
+    anc_apr_syph_bzp INT,
+    anc_may_1st INT,
+    anc_may_mis INT,
+    anc_may_syph INT,
+    anc_may_bzp INT,
+    anc_may_syph_bzp INT,
+    anc_jun_1st INT,
+    anc_jun_mis INT,
+    anc_jun_syph INT,
+    anc_jun_bzp INT,
+    anc_jun_syph_bzp INT,
+
+    -- All patients data stored as JSON
+    patients_data JSON NULL,
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4
+  COLLATE=utf8mb4_unicode_ci;
 
 -- quarterly monitoring tool stock report
 CREATE TABLE qmt_stock_events (

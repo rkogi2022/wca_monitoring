@@ -1,4 +1,3 @@
-<!-- CSS Files -->
 <link rel="stylesheet" href="<?php echo URL; ?>css/tables.css">
 <link rel="stylesheet" href="<?php echo URL; ?>css/style.css">
 <link href="https://cdn.jsdelivr.net/npm/simple-datatables@latest/dist/style.css" rel="stylesheet" />
@@ -982,151 +981,130 @@
         { data: "anc_jun_bzp" },
         { data: "anc_jun_syph_bzp" },
 
-        // ---------------- CLIENT FIELDS ----------------
-        { data: "f1_initials" },
-        { data: "f1_reg_no" },
-        { data: "f1_htc_positive" },
-        { data: "f1_anc_positive" },
-        { data: "f1_test_date" },
-        { data: "f1_chart_traced" },
-        { data: "f1_chart_syphilis" },
-        { data: "f1_discrepancy" },
-        { data: "f1_bzp_written" },
-        { data: "f1_why_no_bzp" },
-        { data: "f1_bzp_dosage" },
-        { data: "f1_notes" },
-
-        { data: "f2_initials" },
-        { data: "f2_reg_no" },
-        { data: "f2_htc_positive" },
-        { data: "f2_anc_positive" },
-        { data: "f2_test_date" },
-        { data: "f2_chart_traced" },
-        { data: "f2_chart_syphilis" },
-        { data: "f2_discrepancy" },
-        { data: "f2_bzp_written" },
-        { data: "f2_why_no_bzp" },
-        { data: "f2_bzp_dosage" },
-        { data: "f2_notes" },
-
-        { data: "f3_initials" },
-        { data: "f3_reg_no" },
-        { data: "f3_htc_positive" },
-        { data: "f3_anc_positive" },
-        { data: "f3_test_date" },
-        { data: "f3_chart_traced" },
-        { data: "f3_chart_syphilis" },
-        { data: "f3_discrepancy" },
-        { data: "f3_bzp_written" },
-        { data: "f3_why_no_bzp" },
-        { data: "f3_bzp_dosage" },
-        { data: "f3_notes" },
-
-        { data: "f4_initials" },
-        { data: "f4_reg_no" },
-        { data: "f4_htc_positive" },
-        { data: "f4_anc_positive" },
-        { data: "f4_test_date" },
-        { data: "f4_chart_traced" },
-        { data: "f4_chart_syphilis" },
-        { data: "f4_discrepancy" },
-        { data: "f4_bzp_written" },
-        { data: "f4_why_no_bzp" },
-        { data: "f4_bzp_dosage" },
-        { data: "f4_notes" },
-
-        { data: "f5_initials" },
-        { data: "f5_reg_no" },
-        { data: "f5_htc_positive" },
-        { data: "f5_anc_positive" },
-        { data: "f5_test_date" },
-        { data: "f5_chart_traced" },
-        { data: "f5_chart_syphilis" },
-        { data: "f5_discrepancy" },
-        { data: "f5_bzp_written" },
-        { data: "f5_why_no_bzp" },
-        { data: "f5_bzp_dosage" },
-        { data: "f5_notes" },
-
-        { data: "f6_initials" },
-        { data: "f6_reg_no" },
-        { data: "f6_htc_positive" },
-        { data: "f6_anc_positive" },
-        { data: "f6_test_date" },
-        { data: "f6_chart_traced" },
-        { data: "f6_chart_syphilis" },
-        { data: "f6_discrepancy" },
-        { data: "f6_bzp_written" },
-        { data: "f6_why_no_bzp" },
-        { data: "f6_bzp_dosage" },
-        { data: "f6_notes" },
-
-        { data: "f7_initials" },
-        { data: "f7_reg_no" },
-        { data: "f7_htc_positive" },
-        { data: "f7_anc_positive" },
-        { data: "f7_test_date" },
-        { data: "f7_chart_traced" },
-        { data: "f7_chart_syphilis" },
-        { data: "f7_discrepancy" },
-        { data: "f7_bzp_written" },
-        { data: "f7_why_no_bzp" },
-        { data: "f7_bzp_dosage" },
-        { data: "f7_notes" },
-
-        { data: "f8_initials" },
-        { data: "f8_reg_no" },
-        { data: "f8_htc_positive" },
-        { data: "f8_anc_positive" },
-        { data: "f8_test_date" },
-        { data: "f8_chart_traced" },
-        { data: "f8_chart_syphilis" },
-        { data: "f8_discrepancy" },
-        { data: "f8_bzp_written" },
-        { data: "f8_why_no_bzp" },
-        { data: "f8_bzp_dosage" },
-        { data: "f8_notes" },
-
-        { data: "f9_initials" },
-        { data: "f9_reg_no" },
-        { data: "f9_htc_positive" },
-        { data: "f9_anc_positive" },
-        { data: "f9_test_date" },
-        { data: "f9_chart_traced" },
-        { data: "f9_chart_syphilis" },
-        { data: "f9_discrepancy" },
-        { data: "f9_bzp_written" },
-        { data: "f9_why_no_bzp" },
-        { data: "f9_bzp_dosage" },
-        { data: "f9_notes" },
-
-        { data: "f10_initials" },
-        { data: "f10_reg_no" },
-        { data: "f10_htc_positive" },
-        { data: "f10_anc_positive" },
-        { data: "f10_test_date" },
-        { data: "f10_chart_traced" },
-        { data: "f10_chart_syphilis" },
-        { data: "f10_discrepancy" },
-        { data: "f10_bzp_written" },
-        { data: "f10_why_no_bzp" },
-        { data: "f10_bzp_dosage" },
-        { data: "f10_notes" },
-
-        // ----------- F11 to F20 -----------
-        ...Array.from({ length: 30 }, (_, i) => i + 11).flatMap(n => ([
-            { data: `f${n}_initials` },
-            { data: `f${n}_reg_no` },
-            { data: `f${n}_htc_positive` },
-            { data: `f${n}_anc_positive` },
-            { data: `f${n}_test_date` },
-            { data: `f${n}_chart_traced` },
-            { data: `f${n}_chart_syphilis` },
-            { data: `f${n}_discrepancy` },
-            { data: `f${n}_bzp_written` },
-            { data: `f${n}_why_no_bzp` },
-            { data: `f${n}_bzp_dosage` },
-            { data: `f${n}_notes` },
+        // ----------- PATIENT FIELDS FROM JSON -----------
+        // Create columns for f1 to f40 from the JSON patients_data
+        ...Array.from({ length: 40 }, (_, i) => i + 1).flatMap(n => ([
+            { 
+                data: `patients_data.f${n}_initials`,
+                render: function(data, type, row) {
+                    // Handle JSON extraction
+                    if (type === 'display' || type === 'filter') {
+                        const patients = JSON.parse(row.patients_data || '{}');
+                        return patients[`f${n}_initials`] || '';
+                    }
+                    return data;
+                }
+            },
+            { 
+                data: `patients_data.f${n}_reg_no`,
+                render: function(data, type, row) {
+                    if (type === 'display' || type === 'filter') {
+                        const patients = JSON.parse(row.patients_data || '{}');
+                        return patients[`f${n}_reg_no`] || '';
+                    }
+                    return data;
+                }
+            },
+            { 
+                data: `patients_data.f${n}_htc_positive`,
+                render: function(data, type, row) {
+                    if (type === 'display' || type === 'filter') {
+                        const patients = JSON.parse(row.patients_data || '{}');
+                        return patients[`f${n}_htc_positive`] || '';
+                    }
+                    return data;
+                }
+            },
+            { 
+                data: `patients_data.f${n}_anc_positive`,
+                render: function(data, type, row) {
+                    if (type === 'display' || type === 'filter') {
+                        const patients = JSON.parse(row.patients_data || '{}');
+                        return patients[`f${n}_anc_positive`] || '';
+                    }
+                    return data;
+                }
+            },
+            { 
+                data: `patients_data.f${n}_test_date`,
+                render: function(data, type, row) {
+                    if (type === 'display' || type === 'filter') {
+                        const patients = JSON.parse(row.patients_data || '{}');
+                        return patients[`f${n}_test_date`] || '';
+                    }
+                    return data;
+                }
+            },
+            { 
+                data: `patients_data.f${n}_chart_traced`,
+                render: function(data, type, row) {
+                    if (type === 'display' || type === 'filter') {
+                        const patients = JSON.parse(row.patients_data || '{}');
+                        return patients[`f${n}_chart_traced`] || '';
+                    }
+                    return data;
+                }
+            },
+            { 
+                data: `patients_data.f${n}_chart_syphilis`,
+                render: function(data, type, row) {
+                    if (type === 'display' || type === 'filter') {
+                        const patients = JSON.parse(row.patients_data || '{}');
+                        return patients[`f${n}_chart_syphilis`] || '';
+                    }
+                    return data;
+                }
+            },
+            { 
+                data: `patients_data.f${n}_discrepancy`,
+                render: function(data, type, row) {
+                    if (type === 'display' || type === 'filter') {
+                        const patients = JSON.parse(row.patients_data || '{}');
+                        return patients[`f${n}_discrepancy`] || '';
+                    }
+                    return data;
+                }
+            },
+            { 
+                data: `patients_data.f${n}_bzp_written`,
+                render: function(data, type, row) {
+                    if (type === 'display' || type === 'filter') {
+                        const patients = JSON.parse(row.patients_data || '{}');
+                        return patients[`f${n}_bzp_written`] || '';
+                    }
+                    return data;
+                }
+            },
+            { 
+                data: `patients_data.f${n}_why_no_bzp`,
+                render: function(data, type, row) {
+                    if (type === 'display' || type === 'filter') {
+                        const patients = JSON.parse(row.patients_data || '{}');
+                        return patients[`f${n}_why_no_bzp`] || '';
+                    }
+                    return data;
+                }
+            },
+            { 
+                data: `patients_data.f${n}_bzp_dosage`,
+                render: function(data, type, row) {
+                    if (type === 'display' || type === 'filter') {
+                        const patients = JSON.parse(row.patients_data || '{}');
+                        return patients[`f${n}_bzp_dosage`] || '';
+                    }
+                    return data;
+                }
+            },
+            { 
+                data: `patients_data.f${n}_notes`,
+                render: function(data, type, row) {
+                    if (type === 'display' || type === 'filter') {
+                        const patients = JSON.parse(row.patients_data || '{}');
+                        return patients[`f${n}_notes`] || '';
+                    }
+                    return data;
+                }
+            },
         ]))
     ];
 
@@ -1140,6 +1118,7 @@
         { data: "master_trainer_name" },
         { data: "is_back_check_survey" },
 
+        // Stockroom fields (3.1)
         { data: "visited_stockroom" },
         { data: "stock_explain_why_not" },
         { data: "stock_hiv_syphilis_dual_test" },
@@ -1155,6 +1134,7 @@
         { data: "stock_bzp_penicillin" },
         { data: "stock_bzp_penicillin_expiry" },
 
+        // Lab fields (3.2)
         { data: "lab_visited_lab" },
         { data: "lab_explain_why_not" },
         { data: "lab_hiv_syphilis_dual_test" },
@@ -1170,6 +1150,7 @@
         { data: "lab_bzp_penicillin" },
         { data: "lab_bzp_penicillin_expiry" },
 
+        // Pharmacy fields (3.3)
         { data: "visited_pharmacy" },
         { data: "dis_explain_why_not" },
         { data: "dis_hiv_syphilis_dual_test" },
@@ -1185,6 +1166,7 @@
         { data: "dis_bzp_penicillin" },
         { data: "dis_bzp_penicillin_expiry" },
 
+        // Counseling & Testing Room fields (3.4)
         { data: "visited_counselling_testing" },
         { data: "couns_explain_why_not" },
         { data: "couns_hiv_syphilis_dual_test" },
@@ -1200,6 +1182,7 @@
         { data: "couns_bzp_penicillin" },
         { data: "couns_bzp_penicillin_expiry" },
 
+        // Injection Room fields (3.5)
         { data: "visited_injection_room" },
         { data: "inj_explain_why_not" },
         { data: "inj_hiv_syphilis_dual_test" },
@@ -1215,6 +1198,130 @@
         { data: "inj_bzp_penicillin" },
         { data: "inj_bzp_penicillin_expiry" },
 
+        // ANC Room #1 fields (3.6)
+        { data: "visited_anc_room_1" },
+        { data: "anc1_explain_why_not" },
+        { data: "anc1_hiv_syphilis_dual_test" },
+        { data: "anc1_dual_test_expiry" },
+        { data: "anc1_syphilis_rapid_test" },
+        { data: "anc1_syphilis_test_expiry" },
+        { data: "anc1_hiv_determine" },
+        { data: "anc1_hiv_determine_expiry" },
+        { data: "anc1_hiv_bioline" },
+        { data: "anc1_hiv_bioline_expiry" },
+        { data: "anc1_hiv_unigold" },
+        { data: "anc1_hiv_unigold_expiry" },
+        { data: "anc1_bzp_penicillin" },
+        { data: "anc1_bzp_penicillin_expiry" },
+
+        // ANC Room #2 fields (3.7)
+        { data: "visited_anc_room_2" },
+        { data: "anc2_explain_why_not" },
+        { data: "anc2_hiv_syphilis_dual_test" },
+        { data: "anc2_dual_test_expiry" },
+        { data: "anc2_syphilis_rapid_test" },
+        { data: "anc2_syphilis_test_expiry" },
+        { data: "anc2_hiv_determine" },
+        { data: "anc2_hiv_determine_expiry" },
+        { data: "anc2_hiv_bioline" },
+        { data: "anc2_hiv_bioline_expiry" },
+        { data: "anc2_hiv_unigold" },
+        { data: "anc2_hiv_unigold_expiry" },
+        { data: "anc2_bzp_penicillin" },
+        { data: "anc2_bzp_penicillin_expiry" },
+
+        // ANC Room #3 fields (3.8)
+        { data: "visited_anc_room_3" },
+        { data: "anc3_explain_why_not" },
+        { data: "anc3_hiv_syphilis_dual_test" },
+        { data: "anc3_dual_test_expiry" },
+        { data: "anc3_syphilis_rapid_test" },
+        { data: "anc3_syphilis_test_expiry" },
+        { data: "anc3_hiv_determine" },
+        { data: "anc3_hiv_determine_expiry" },
+        { data: "anc3_hiv_bioline" },
+        { data: "anc3_hiv_bioline_expiry" },
+        { data: "anc3_hiv_unigold" },
+        { data: "anc3_hiv_unigold_expiry" },
+        { data: "anc3_bzp_penicillin" },
+        { data: "anc3_bzp_penicillin_expiry" },
+
+        // ANC Room #4 fields (3.9)
+        { data: "visited_anc_room_4" },
+        { data: "anc4_explain_why_not" },
+        { data: "anc4_hiv_syphilis_dual_test" },
+        { data: "anc4_dual_test_expiry" },
+        { data: "anc4_syphilis_rapid_test" },
+        { data: "anc4_syphilis_test_expiry" },
+        { data: "anc4_hiv_determine" },
+        { data: "anc4_hiv_determine_expiry" },
+        { data: "anc4_hiv_bioline" },
+        { data: "anc4_hiv_bioline_expiry" },
+        { data: "anc4_hiv_unigold" },
+        { data: "anc4_hiv_unigold_expiry" },
+        { data: "anc4_bzp_penicillin" },
+        { data: "anc4_bzp_penicillin_expiry" },
+
+        // Other rooms fields (3.10)
+        { data: "visited_other_rooms" },
+        { data: "other_please_specify_other_room" },
+        { data: "other_hiv_syphilis_dual_test" },
+        { data: "other_dual_test_expiry" },
+        { data: "other_syphilis_rapid_test" },
+        { data: "other_syphilis_test_expiry" },
+        { data: "other_hiv_determine" },
+        { data: "other_hiv_determine_expiry" },
+        { data: "other_hiv_bioline" },
+        { data: "other_hiv_bioline_expiry" },
+        { data: "other_hiv_unigold" },
+        { data: "other_hiv_unigold_expiry" },
+        { data: "other_bzp_penicillin" },
+        { data: "other_bzp_penicillin_expiry" },
+
+        // Stockout questions (4.x)
+        { data: "out_of_stock_dual_test" },
+        { data: "out_of_stock_syphilis_only" },
+        { data: "unable_to_test_syphilis" },
+        { data: "syphilis_stockout_duration" },
+        
+        // Treatment stockout (5.x)
+        { data: "unable_to_treat_syphilis" },
+        { data: "penicillin_stockout_duration" },
+        
+        // Record review (5.2)
+        { data: "review_record_yes_no" },
+        { data: "explain_why_not" },
+        { data: "which_record_reviewed" },
+        { data: "other_record_specify" },
+        
+        // Stockout record (5.3)
+        { data: "record_indicates_stockout" },
+        { data: "stockout_start_date" },
+        { data: "stockout_end_date" },
+        { data: "stockout_not_ended" },
+        { data: "second_stockout" },
+        { data: "unexpired_penicillin_found" },
+        { data: "new_stock_received_date" },
+        { data: "second_stockout_start_date" },
+        { data: "second_stockout_end_date" },
+        { data: "second_stockout_not_ended" },
+        
+        // Written record review (6.0)
+        { data: "review_written_record" },
+        
+        // Client records (7.x)
+        { data: "client1_initials_regno" },
+        { data: "client1_facility_report" },
+        { data: "client2_initials_regno" },
+        { data: "client2_facility_report" },
+        { data: "client3_initials_regno" },
+        { data: "client3_facility_report" },
+        { data: "client4_initials_regno" },
+        { data: "client4_facility_report" },
+        { data: "client5_initials_regno" },
+        { data: "client5_facility_report" },
+        
+        // Last updated
         { data: "lastUpdated" }
     ];
 
@@ -2128,5 +2235,5 @@
         });
     }
 
-
 </script>
+

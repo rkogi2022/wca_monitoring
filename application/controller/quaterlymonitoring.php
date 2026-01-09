@@ -35,9 +35,12 @@ class quaterlymonitoring extends Controller
         // =====================================================
         // Step 1: HTC EVENTS
         // =====================================================
-        $htcResult   = $this->model->QMT_HTC_Events($programId);
+        $htcResult = $this->model->QMT_HTC_Events($programId);
         $htcInserted = $htcResult['inserted'] ?? 0;
-        $htcSkipped  = $htcResult['skipped'] ?? 0;
+        $htcSkipped = $htcResult['skipped'] ?? 0;
+        $htcEvents = $htcResult['events'] ?? [];
+
+        
 
         // // Debug output
         // echo "<pre style='padding:10px;background:#eef;border-left:4px solid #00f;'>";
@@ -77,16 +80,16 @@ class quaterlymonitoring extends Controller
 
     public function ajaxHTCEvents()
     {
-        $start  = $_POST['start'] ?? 0;
-        $length = $_POST['length'] ?? 25;
+        $start = $_POST['start'] ?? 0;
+        $length = $_POST['length'] ?? 10;
         $search = $_POST['search']['value'] ?? '';
-        $from   = $_POST['from'] ?? null;
-        $to     = $_POST['to'] ?? null;
-
-        $result = $this->model->getHTCEventsPaginated($start, $length, $search, $from, $to);
-
+        $from = $_POST['from'] ?? null;
+        $to = $_POST['to'] ?? null;
+        
+        $result = $this->model->getQMTHTCEventsPaged($start, $length, $search, $from, $to);
+        
         echo json_encode([
-            "draw" => $_POST['draw'] ?? 1,
+            "draw" => intval($_POST['draw'] ?? 1),
             "recordsTotal" => $result['recordsTotal'],
             "recordsFiltered" => $result['recordsFiltered'],
             "data" => $result['data']
@@ -95,20 +98,20 @@ class quaterlymonitoring extends Controller
 
     public function ajaxStockEvents()
     {
-        $start  = $_POST['start'] ?? 0;
-        $length = $_POST['length'] ?? 25;
+        $start = $_POST['start'] ?? 0;
+        $length = $_POST['length'] ?? 10;
         $search = $_POST['search']['value'] ?? '';
-        $from   = $_POST['from'] ?? null;
-        $to     = $_POST['to'] ?? null;
-
+        $from = $_POST['from'] ?? null;
+        $to = $_POST['to'] ?? null;
+        
         $result = $this->model->getStockEventsPaginated($start, $length, $search, $from, $to);
-
+        
         echo json_encode([
             "draw" => intval($_POST['draw'] ?? 1),
             "recordsTotal" => $result['recordsTotal'],
             "recordsFiltered" => $result['recordsFiltered'],
             "data" => $result['data']
-        ], JSON_PRETTY_PRINT);
+        ]);
     }
 
     // ---------------- Download JSON ----------------
@@ -118,7 +121,7 @@ class quaterlymonitoring extends Controller
         $to   = $_GET['to'] ?? null;
 
         // Fetch HTC events
-        $htcData = $this->model->getHTCEvents($from, $to);
+        $htcData = $this->model->getQMTHTCEventsForDownload($from, $to);
 
         // Fetch Stock events
         $stockData = $this->model->getStockEvents($from, $to);
